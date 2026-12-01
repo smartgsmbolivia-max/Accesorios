@@ -667,6 +667,95 @@ color:#9ca3af;
 }
 
 .precio-anterior { margin: 8px 0 0; color: #64748b; font-size: 14px; }
+
+/* ===== PALETA NAVIDEÑA ===== */
+:root {
+  --pino-oscuro: #102e23;
+  --pino: #194b36;
+  --pino-claro: #246347;
+  --granate: #8e293a;
+  --granate-oscuro: #702030;
+  --dorado: #d7ac5d;
+  --dorado-claro: #f8e7bc;
+  --marfil: #faf5e9;
+  --borde: #e7d9bc;
+  --tinta: #21352b;
+  --secundario: #546454;
+}
+
+body { background: var(--marfil); color: var(--tinta); }
+
+.barra-superior {
+  background: var(--granate-oscuro);
+  color: #fff7e8;
+}
+.barra-superior a, .whatsapp-superior-boton { color: inherit; }
+
+header {
+  background: linear-gradient(115deg, var(--pino-oscuro), var(--pino));
+  border-bottom: 3px solid var(--dorado);
+  box-shadow: 0 5px 18px rgb(16 46 35 / 20%);
+}
+.filtro-select-wrap label { color: var(--dorado-claro); }
+.topbar input, .filtro-select-wrap select { color: var(--tinta); }
+.btn-limpiar-filtros:hover { background: var(--dorado-claro); color: var(--pino-oscuro); }
+.topbar input:focus-visible, .filtro-select-wrap select:focus-visible,
+.btn-limpiar-filtros:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+.catalogo-intro {
+  padding: 18px 22px;
+  border: 1px solid var(--borde);
+  border-inline-start: 5px solid var(--granate);
+  border-radius: 14px;
+  background: linear-gradient(105deg, #fffdf7, #f7e8c7);
+}
+.catalogo-intro h1 { margin: 0; color: var(--pino-oscuro); }
+.encabezado-marca { border-color: var(--dorado); }
+.encabezado-marca h2 { color: var(--pino); }
+.encabezado-marca span, .precio-anterior, .sin-resultados { color: var(--secundario); }
+
+.productos-marca .card {
+  border-color: var(--borde);
+  box-shadow: 0 5px 16px rgb(61 42 20 / 8%);
+}
+.productos-marca .card:hover { box-shadow: 0 9px 24px rgb(61 42 20 / 14%); }
+.card .nombre-producto { color: var(--tinta); }
+.price, .total { color: var(--pino); }
+.caracteristicas { border-color: var(--borde); }
+.caracteristicas summary { color: var(--pino); }
+.caracteristicas summary:focus-visible { outline-color: var(--pino-claro); }
+.caracteristicas li, .sin-imagen { color: var(--secundario); }
+.sin-imagen, .item { background: var(--marfil); }
+
+.btn, .badge, .vaciar { background: var(--granate); }
+.btn:hover, .vaciar:hover { background: var(--granate-oscuro); }
+.buy, .whatsapp, .btn2.whatsapp, .vendedores button {
+  background: linear-gradient(135deg, var(--pino-claro), var(--pino));
+}
+.buy:hover, .btn2.whatsapp:hover, .vendedores button:hover { background: var(--pino-oscuro); }
+
+#abrirCarrito {
+  background: var(--pino-oscuro);
+  border: 2px solid var(--dorado);
+  cursor: pointer;
+}
+#contador { background: var(--granate); }
+.panel { background: #fffdf7; }
+.panel h3 { color: var(--pino-oscuro); }
+.controls button, .ver { background: var(--dorado-claro); color: var(--pino-oscuro); }
+
+.whatsapp-superior-menu, .whatsapp-superior-menu::before { background: #fffdf7; }
+.whatsapp-superior-menu { color: var(--tinta); border-color: var(--borde); }
+.whatsapp-superior-titulo { border-color: var(--borde); }
+.whatsapp-superior-vendedor { color: var(--pino-oscuro); }
+.whatsapp-superior-vendedor:hover { background: #edf5ed; }
+.whatsapp-superior-titulo span, .whatsapp-superior-vendedor-datos span { color: var(--secundario); }
+
+.footer-info { background: var(--pino-oscuro); }
+.footer-grid h3, .footer-link:hover { color: var(--dorado-claro); }
 </style>
 </head>
   
