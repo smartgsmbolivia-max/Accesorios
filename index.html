@@ -756,6 +756,89 @@ header {
 
 .footer-info { background: var(--pino-oscuro); }
 .footer-grid h3, .footer-link:hover { color: var(--dorado-claro); }
+
+/* ===== REGALOS DE NAVIDAD ===== */
+.catalogo-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 26px 30px;
+  background: linear-gradient(105deg, #fffdf7 10%, #f8e7bc 100%);
+}
+.titulo-navidad {
+  margin: 0 0 7px;
+  color: var(--granate-oscuro);
+  font-size: clamp(26px, 4vw, 46px);
+  font-family: Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.catalogo-intro h1 { font-size: clamp(17px, 2vw, 22px); letter-spacing: -.015em; }
+.ideas-regalo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+.idea-regalo {
+  padding: 8px 13px;
+  border: 1px solid #b38d52;
+  border-radius: 999px;
+  background: #fffdf7;
+  color: var(--pino-oscuro);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.idea-regalo:hover { background: var(--dorado-claro); }
+.idea-regalo[aria-pressed="true"] {
+  background: var(--pino);
+  border-color: var(--pino);
+  color: white;
+}
+.idea-regalo:focus-visible { outline: 2px solid var(--granate); outline-offset: 2px; }
+.adornos-navidad {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 255px;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.rama-navidad {
+  position: absolute;
+  width: 210px;
+  height: 50px;
+  transform-origin: right center;
+  clip-path: polygon(0 50%, 28% 21%, 23% 39%, 48% 7%, 39% 33%, 68% 3%, 58% 29%, 87% 0, 76% 28%, 100% 14%, 100% 78%, 76% 67%, 87% 98%, 58% 72%, 68% 97%, 39% 67%, 48% 91%, 23% 61%, 28% 78%);
+  background: linear-gradient(0deg, #1c4a36 0%, #356248 46%, #7b8558 49%, #7b8558 52%, #537351 54%, #24513a 100%);
+}
+.rama-navidad:first-child { top: -19px; right: -10px; transform: rotate(-20deg); }
+.rama-navidad:nth-child(2) { top: -14px; right: -16px; width: 134px; transform: rotate(-52deg); opacity: .85; }
+.destello-navidad { position: absolute; color: #986812; font-size: 24px; line-height: 1; }
+.destello-navidad:nth-child(3) { top: 26px; right: 178px; }
+.destello-navidad:nth-child(4) { top: 76px; right: 89px; font-size: 16px; }
+.etiqueta-oferta {
+  display: inline-block;
+  margin-inline-end: 6px;
+  padding: 2px 7px;
+  border: 1px solid #cda453;
+  border-radius: 6px;
+  background: var(--dorado-claro);
+  color: var(--granate-oscuro);
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+@media (max-width: 700px) {
+  .catalogo-intro { padding: 17px 15px; }
+  .titulo-navidad { padding-inline-end: 34px; }
+  .ideas-regalo { gap: 6px; margin-top: 12px; }
+  .idea-regalo { padding: 7px 9px; font-size: 12px; }
+  .adornos-navidad { transform: scale(.42); transform-origin: top right; }
+}
 </style>
 </head>
   
@@ -855,7 +938,18 @@ header {
 
 <main class="catalogo-marcas">
   <div class="catalogo-intro">
+    <div class="adornos-navidad" aria-hidden="true">
+      <span class="rama-navidad"></span><span class="rama-navidad"></span>
+      <span class="destello-navidad">✦</span><span class="destello-navidad">✦</span>
+    </div>
+    <p class="titulo-navidad">Regalos de Navidad</p>
     <h1 id="tituloCatalogo" aria-live="polite">Catálogo por marcas</h1>
+    <div class="ideas-regalo" role="group" aria-label="Accesos directos por categoría">
+      <button class="idea-regalo" type="button" data-idea="parlantes" aria-pressed="false">Parlantes para celebrar juntos</button>
+      <button class="idea-regalo" type="button" data-idea="relojes" aria-pressed="false">Relojes para acompañar cada meta</button>
+      <button class="idea-regalo" type="button" data-idea="audifonos" aria-pressed="false">Audífonos para sentir cada canción</button>
+      <button class="idea-regalo" type="button" data-idea="hogar" aria-pressed="false">Regalos para un hogar más acogedor</button>
+    </div>
   </div>
   <div class="catalogo-por-marcas" id="productos"></div>
 </main>
@@ -4377,7 +4471,7 @@ function tarjetaProducto(p) {
     <img src="${escaparHTML(p[3])}" alt="${escaparHTML(p[0])}" loading="lazy" onerror="imagenNoDisponible(this)">
     <div class="sin-imagen" hidden>Imagen no disponible</div>
     <p class="nombre-producto">${escaparHTML(p[0])}</p>
-    ${p[4] != null ? `<p class="precio-anterior"><span>Antes </span><s>Bs ${formatoBs(precioUnitarioBs(p[4]))}</s></p>` : ""}
+    ${p[4] != null ? `<p class="precio-anterior"><span class="etiqueta-oferta">Oferta</span><span>Antes </span><s>Bs ${formatoBs(precioUnitarioBs(p[4]))}</s></p>` : ""}
     <p class="price">Bs ${formatoBs(precioUnitarioBs(p[1]))}</p>
     ${ficha}
     <div class="acciones-producto">
@@ -4495,6 +4589,33 @@ function detectarCategoria(nombre) {
 
 let busquedaRapidaActiva = false;
 
+const categoriasIdeasRegalo = {
+  parlantes: ["parlantes"],
+  relojes: ["relojes"],
+  audifonos: ["audifonos"],
+  hogar: ["hogar", "asistentes", "cocina", "aspiradoras"]
+};
+const botonesIdeasRegalo = document.querySelectorAll(".idea-regalo");
+let ideaRegaloActiva = "";
+
+function seleccionarIdeaRegalo(idea) {
+  ideaRegaloActiva = idea;
+  botonesIdeasRegalo.forEach(boton => {
+    boton.setAttribute("aria-pressed", String(boton.dataset.idea === idea));
+  });
+}
+
+botonesIdeasRegalo.forEach(boton => {
+  boton.addEventListener("click", () => {
+    const idea = boton.dataset.idea;
+    seleccionarIdeaRegalo(idea === ideaRegaloActiva ? "" : idea);
+    document.getElementById("buscador").value = "";
+    document.getElementById("filtroMarca").value = "";
+    document.getElementById("filtroCategoria").value = "";
+    aplicarFiltros();
+  });
+});
+
 function aplicarFiltros(origen = "filtro") {
   const buscador = document.getElementById("buscador");
   const filtroMarca = document.getElementById("filtroMarca");
@@ -4506,9 +4627,10 @@ function aplicarFiltros(origen = "filtro") {
   const filtrado = productos.filter(p =>
     (!texto || normalizar(p[0] + " " + p[5].join(" ")).includes(texto)) &&
     (!marca || p[6].toLowerCase() === marca) &&
-    (!categoria || p[7] === categoria)
+    (!categoria || p[7] === categoria) &&
+    (!ideaRegaloActiva || categoriasIdeasRegalo[ideaRegaloActiva].includes(p[7]))
   );
-  document.getElementById("tituloCatalogo").innerText = texto || marca || categoria
+  document.getElementById("tituloCatalogo").innerText = texto || marca || categoria || ideaRegaloActiva
     ? `Productos encontrados (${filtrado.length})` : `Catálogo por marcas (${productos.length} productos)`;
   mostrar(filtrado);
   document.body.classList.toggle("modo-busqueda", Boolean(texto));
@@ -4534,6 +4656,7 @@ document
 document
   .getElementById("filtroCategoria")
   .addEventListener("change", () => {
+    seleccionarIdeaRegalo("");
     aplicarFiltros("filtro");
   });
 document
@@ -4544,6 +4667,7 @@ document
     document.getElementById("filtroMarca").value = "";
     document.getElementById("filtroCategoria").value = "";
 
+    seleccionarIdeaRegalo("");
     document.body.classList.remove("modo-busqueda");
     busquedaRapidaActiva = false;
 
