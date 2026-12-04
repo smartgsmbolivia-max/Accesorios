@@ -923,6 +923,57 @@ header {
 @media (max-width:580px) {
   .carrusel-outlet > .card { flex-basis:84%; }
 }
+
+/* Identidad visual compartida con el catálogo Smart GSM de Celulares. */
+:root {
+  --pino: #123e32;
+  --pino-oscuro: #092b23;
+  --pino-claro: #174a3b;
+  --granate: #841f37;
+  --granate-oscuro: #65192c;
+  --dorado: #d8b66a;
+  --dorado-claro: #f1d798;
+  --marfil: #faf7f0;
+  --tinta: #26372f;
+  --secundario: #68685e;
+  --borde: #e2d9c5;
+}
+body { background: radial-gradient(ellipse at top right, #e9deca88, transparent 48%), var(--marfil); color:var(--tinta); }
+.barra-superior { background:var(--granate-oscuro); color:#fff5df; border-bottom:1px solid #ac7c43; }
+.barra-superior a { color:#fff5df; }
+header { background:linear-gradient(115deg,var(--pino-oscuro),var(--pino-claro) 65%,#12392f); border-bottom:2px solid var(--dorado); box-shadow:0 5px 22px #092b2326; }
+.topbar input, #filtros select { background:#fffdf8; color:var(--pino-oscuro); border:1px solid #c7ac72; }
+.topbar input::placeholder { color:var(--secundario); }
+#filtros label { color:#fff5df; }
+#filtros button { color:#f5e5bc; border:1px solid #c6a75f99; background:#ffffff08; }
+#filtros button:hover { background:#d8b66a22; border-color:var(--dorado); color:white; }
+.catalogo-intro { background:linear-gradient(105deg,#fffdf8,#f2e8d4); }
+.outlet-navideno { background:#fffaf0; }
+.portada-outlet { background:linear-gradient(125deg,var(--granate-oscuro),var(--granate)); }
+.portada-outlet .acceso-outlet { background:var(--dorado-claro); color:var(--granate-oscuro); }
+.productos-marca .card { background:#fff; border:1px solid var(--borde); border-radius:16px; box-shadow:0 4px 18px #483b2108; text-align:left; }
+.productos-marca .card:hover { border-color:#bfa066; box-shadow:0 10px 28px #483b2117; }
+.productos-marca .card img, .card .sin-imagen { height:170px; }
+.card:hover img { transform:none; }
+.card .nombre-producto { color:var(--pino-oscuro); font-size:17px; line-height:1.45; font-weight:650; margin:12px 0 0; min-height:50px; }
+.card .price { color:var(--pino-oscuro); font-size:25px; margin:8px 0 12px; }
+.card .precio-anterior + .price { color:var(--granate); }
+.card .caracteristicas { background:#f6f8f3; border:1px solid #d6dfd2; border-radius:10px; }
+.card .caracteristicas summary { padding:12px 13px; }
+.card .btn { background:var(--pino); color:#fffaf0; border:1px solid var(--pino); }
+.card .btn:hover { background:var(--pino-oscuro); }
+.card .buy, .footer-carrito .btn2.whatsapp { background:var(--granate); color:white; border-color:var(--granate); }
+.card .buy:hover, .footer-carrito .btn2.whatsapp:hover { background:var(--granate-oscuro); }
+.etiqueta-oferta { background:linear-gradient(120deg,var(--dorado-claro),var(--dorado)); color:#4a261b; border-color:#c19a4a; box-shadow:0 3px 10px #643b2522; }
+#abrirCarrito { background:var(--granate); color:white; border:1px solid var(--dorado); }
+.panel { background:#fffdf8; color:var(--tinta); }
+.controls button { background:#f0e8d7; color:var(--pino); border-color:var(--borde); }
+.item { background:#f7f2e8; }
+.footer-carrito .btn2 { background:var(--pino); color:white; }
+.footer-info { background:linear-gradient(110deg,var(--pino-oscuro),var(--pino)); color:#fff4dd; border-top:2px solid var(--dorado); }
+.footer-info h3 { color:#f0d59a; }
+.footer-info p, .footer-link { color:#eee5d2; }
+.footer-link:hover { color:#ffe2a0; }
 </style>
 </head>
   
