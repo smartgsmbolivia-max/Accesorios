@@ -1,2249 +1,1148 @@
 <!DOCTYPE html>
-
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Smart GSM</title>
 
-
-
 <style>
-
 body {
-
   margin: 0;
-
   font-family: 'Segoe UI', Arial, sans-serif;
-
   background: #f5f5f5;
-
   color: #1f2937;
-
 }
-
-
 
 /* ===== FRANJA INFORMATIVA SUPERIOR ===== */
 
-
-
 .barra-superior {
-
   background: #111827;
-
   color: white;
-
   padding: 9px 20px;
-
   font-size: 13px;
-
 }
-
-
 
 .barra-superior-contenido {
-
   max-width: 1400px;
-
   margin: auto;
-
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   gap: 28px;
-
   flex-wrap: wrap;
-
 }
-
-
 
 .barra-superior-item {
-
   display: flex;
-
   align-items: center;
-
   gap: 6px;
-
   white-space: nowrap;
-
 }
-
-
 
 .barra-superior a {
-
   color: white;
-
   text-decoration: none;
-
 }
-
-
 
 .barra-superior a:hover {
-
   text-decoration: underline;
-
 }
-
-
-
-
 
 
 
 /* ===== MENÚ DE VENDEDORES EN BARRA SUPERIOR ===== */
-
 .whatsapp-superior-wrap {
-
   position: relative;
-
 }
-
-
 
 .whatsapp-superior-boton {
-
   display: flex;
-
   align-items: center;
-
   gap: 6px;
-
   padding: 0;
-
   border: 0;
-
   background: transparent;
-
   color: #fff;
-
   font: inherit;
-
   cursor: pointer;
-
   white-space: nowrap;
-
 }
-
-
 
 .whatsapp-superior-boton:hover {
-
   text-decoration: underline;
-
 }
-
-
 
 .whatsapp-superior-flecha {
-
   font-size: 11px;
-
   transition: transform .2s ease;
-
 }
-
-
 
 .whatsapp-superior-wrap.abierto .whatsapp-superior-flecha {
-
   transform: rotate(180deg);
-
 }
-
-
 
 .whatsapp-superior-menu {
-
   display: none;
-
   position: absolute;
-
   top: calc(100% + 12px);
-
   right: 0;
-
   width: min(330px, calc(100vw - 24px));
-
   padding: 10px;
-
   border: 1px solid rgba(15, 23, 42, .1);
-
   border-radius: 16px;
-
   background: #fff;
-
   color: #0f172a;
-
   box-shadow: 0 18px 45px rgba(2, 6, 23, .25);
-
   z-index: 1000;
-
 }
-
-
 
 .whatsapp-superior-menu::before {
-
   content: "";
-
   position: absolute;
-
   top: -7px;
-
   right: 24px;
-
   width: 14px;
-
   height: 14px;
-
   background: #fff;
-
   transform: rotate(45deg);
-
   border-left: 1px solid rgba(15, 23, 42, .1);
-
   border-top: 1px solid rgba(15, 23, 42, .1);
-
 }
-
-
 
 .whatsapp-superior-wrap.abierto .whatsapp-superior-menu {
-
   display: block;
-
   animation: aparecerMenuWhatsapp .18s ease;
-
 }
-
-
 
 @keyframes aparecerMenuWhatsapp {
-
   from { opacity: 0; transform: translateY(-6px); }
-
   to { opacity: 1; transform: translateY(0); }
-
 }
-
-
 
 .whatsapp-superior-titulo {
-
   display: flex;
-
   flex-direction: column;
-
   gap: 3px;
-
   padding: 8px 10px 10px;
-
   border-bottom: 1px solid #e5e7eb;
-
 }
-
-
 
 .whatsapp-superior-titulo strong {
-
   font-size: 14px;
-
 }
-
-
 
 .whatsapp-superior-titulo span {
-
   color: #64748b;
-
   font-size: 12px;
-
 }
-
-
 
 .whatsapp-superior-vendedor {
-
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
   gap: 12px;
-
   width: 100%;
-
   margin-top: 6px;
-
   padding: 10px;
-
   border: 0;
-
   border-radius: 11px;
-
   background: transparent;
-
   color: #0f172a;
-
   text-align: left;
-
   cursor: pointer;
-
   transition: background .2s ease, transform .2s ease;
-
 }
-
-
 
 .whatsapp-superior-vendedor:hover {
-
   background: #f0fdf4;
-
   transform: translateX(2px);
-
 }
-
-
 
 .whatsapp-superior-vendedor-datos {
-
   min-width: 0;
-
 }
-
-
 
 .whatsapp-superior-vendedor-datos strong,
-
 .whatsapp-superior-vendedor-datos span {
-
   display: block;
-
 }
-
-
 
 .whatsapp-superior-vendedor-datos strong {
-
   font-size: 14px;
-
 }
-
-
 
 .whatsapp-superior-vendedor-datos span {
-
   margin-top: 2px;
-
   color: #64748b;
-
   font-size: 12px;
-
 }
-
-
 
 .whatsapp-superior-icono {
-
   display: grid;
-
   place-items: center;
-
   flex: 0 0 34px;
-
   width: 34px;
-
   height: 34px;
-
   border-radius: 50%;
-
   background: #dcfce7;
-
   font-size: 17px;
-
 }
-
-
 
 @media (max-width: 700px) {
-
   .whatsapp-superior-menu {
-
     position: fixed;
-
     top: 48px;
-
     left: 12px;
-
     right: 12px;
-
     width: auto;
-
     max-height: calc(100vh - 65px);
-
     overflow-y: auto;
-
   }
-
-
 
   .whatsapp-superior-menu::before {
-
     display: none;
-
   }
-
 }
-
-
 
 /* Adaptación para celulares */
 
-
-
 @media (max-width: 700px) {
 
-
-
   .barra-superior {
-
     padding: 8px 12px;
-
   }
-
-
 
   .barra-superior-contenido {
-
     justify-content: flex-start;
-
     flex-wrap: nowrap;
-
     overflow-x: auto;
-
     gap: 22px;
-
     scrollbar-width: none;
-
   }
-
-
 
   .barra-superior-contenido::-webkit-scrollbar {
-
     display: none;
-
   }
-
-
 
   .barra-superior-item {
-
     font-size: 12px;
-
   }
 
-
-
 }
-
   
-
 header {
-
 background: linear-gradient(135deg,#0f172a,#1e293b);
-
 color:white;
-
 padding:15px;
-
 display:flex;
-
 flex-direction:column;
-
 gap:10px;
-
 box-shadow:0 5px 20px rgba(0,0,0,0.25);
-
 position:sticky;
-
 top:0;
-
 z-index:100;
-
 }
-
-
 
 .topbar {display:flex;justify-content:space-between;align-items:center;}
 
-
-
 input {
-
 padding:10px 15px;
-
 border-radius:25px;
-
 border:none;
-
 width:230px;
-
 outline:none;
-
 box-shadow:0 3px 10px rgba(0,0,0,0.15);
-
 transition:0.3s;
-
 }
-
-
 
 input:focus {
-
 transform:scale(1.05);
-
 }
-
-
 
 #filtros.filtros-desplegables {
-
   display:flex;
-
   align-items:flex-end;
-
   gap:12px;
-
   flex-wrap:wrap;
-
 }
-
-
 
 .filtro-select-wrap {
-
   display:flex;
-
   flex-direction:column;
-
   gap:6px;
-
   min-width:190px;
-
 }
-
-
 
 .filtro-select-wrap label {
-
   font-size:12px;
-
   font-weight:700;
-
   color:#d1d5db;
-
   padding-left:4px;
-
 }
-
-
 
 .filtro-select-wrap select {
-
   appearance:none;
-
   -webkit-appearance:none;
-
   width:100%;
-
   min-height:42px;
-
   padding:10px 42px 10px 14px;
-
   border:1px solid rgba(255,255,255,.22);
-
   border-radius:14px;
-
   background:
-
     linear-gradient(45deg,transparent 50%,#111827 50%) calc(100% - 18px) 18px/6px 6px no-repeat,
-
     linear-gradient(135deg,#111827 50%,transparent 50%) calc(100% - 12px) 18px/6px 6px no-repeat,
-
     #fff;
-
   color:#111827;
-
   font-size:14px;
-
   font-weight:600;
-
   cursor:pointer;
-
   outline:none;
-
   box-shadow:0 4px 14px rgba(0,0,0,.12);
-
   transition:.25s;
-
 }
-
-
 
 .filtro-select-wrap select:hover,
-
 .filtro-select-wrap select:focus {
-
   transform:translateY(-1px);
-
   border-color:#fff;
-
   box-shadow:0 7px 18px rgba(0,0,0,.18);
-
 }
-
-
 
 .btn-limpiar-filtros {
-
   min-height:42px;
-
   padding:10px 16px;
-
   border:1px solid rgba(255,255,255,.28);
-
   border-radius:14px;
-
   background:rgba(255,255,255,.12);
-
   color:#fff;
-
   font-size:13px;
-
   font-weight:700;
-
   cursor:pointer;
-
   transition:.25s;
-
 }
-
-
 
 .btn-limpiar-filtros:hover {
-
   background:#fff;
-
   color:#111827;
-
   transform:translateY(-1px);
-
 }
-
-
 
 @media (max-width:700px) {
-
   #filtros.filtros-desplegables {
-
     display:grid;
-
     grid-template-columns:1fr 1fr;
-
     width:100%;
-
   }
-
   .filtro-select-wrap {min-width:0;}
-
   .btn-limpiar-filtros {grid-column:1 / -1;}
-
 }
-
-
 
 @media (max-width:460px) {
-
   #filtros.filtros-desplegables {grid-template-columns:1fr;}
-
   .btn-limpiar-filtros {grid-column:auto;}
-
 }
-
-
 
 .container {
-
 display:grid;
-
 grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-
 gap:20px;padding:20px;
-
 }
-
-
 
 .card {
-
 background: rgba(255,255,255,0.75);
-
 backdrop-filter: blur(10px);
-
 border-radius:20px;
-
 padding:15px;
-
 text-align:center;
-
 box-shadow:0 8px 25px rgba(0,0,0,0.1);
-
 position:relative;
-
 transition: transform 0.3s ease, box-shadow 0.3s ease;
-
 border:1px solid rgba(255,255,255,0.3);
-
 }
-
-
 
 .card:hover {
-
 transform: scale(1.05);
-
 box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-
 }
-
-
 
 .card.agotado {filter: grayscale(100%) brightness(0.85);}
 
-
-
 .badge {
-
 position:absolute;top:10px;left:10px;
-
 background:#dc3545;color:white;
-
 padding:4px 8px;border-radius:6px;font-size:12px;
-
 }
-
-
 
 .card img {
-
 width:100%;
-
 height:160px;
-
 object-fit:contain;
-
 transition: transform 0.3s ease;
-
 }
-
-
 
 .card:hover img {transform: scale(1.1);}
 
-
-
 .price {
-
 font-weight:bold;
-
 margin:10px 0;
-
 font-size:20px;
-
 color:#16a34a;
-
 }
-
-
 
 .btn {
-
 background:#111827;
-
 color:white;
-
 border:none;
-
 padding:10px;
-
 border-radius:12px;
-
 width:100%;
-
 cursor:pointer;
-
 margin-top:5px;
-
 transition:0.3s;
-
 }
-
-
 
 .btn:hover {
-
 transform:scale(1.05);
-
 }
-
-
 
 .buy {
-
 background: linear-gradient(135deg,#25D366,#128C7E);
-
 font-weight:bold;
-
 }
-
-
 
 #abrirCarrito {
-
 position:fixed;
-
 bottom:20px;
-
 right:20px;
-
 background: linear-gradient(135deg,#000,#374151);
-
 color:white;
-
 border:none;
-
 padding:18px;
-
 border-radius:50%;
-
 font-size:22px;
-
 z-index:999;
-
 box-shadow:0 10px 25px rgba(0,0,0,0.5);
-
 transition:0.3s;
-
 }
-
-
 
 #abrirCarrito:hover {
-
 transform:scale(1.1);
-
 }
-
-
 
 #contador {
-
 position:absolute;top:-5px;right:-5px;
-
 background:red;color:white;font-size:12px;
-
 padding:3px 6px;border-radius:50%;
-
 }
-
-
 
 .panel {
-
 position:fixed;
-
 right:0;
-
 top:0;
-
 width:350px;
-
 height:100%;
-
 background:white;
-
 box-shadow:-5px 0 20px rgba(0,0,0,0.2);
-
 padding:15px;
-
 transform:translateX(100%);
-
 transition:0.3s;
-
 display:flex;
-
 flex-direction:column;
-
 z-index:1000;
 
-
-
 /* 👇 CLAVE */
-
 overflow-y:auto;
-
 }
-
 .panel.activo {transform:translateX(0);}
 
-
-
 #overlay {
-
 position:fixed;top:0;left:0;width:100%;height:100%;
-
 background:rgba(0,0,0,0.4);display:none;
-
 z-index:999;
-
 }
-
 #overlay.activo {display:block;}
 
-
-
 .item {
-
 display:flex;justify-content:space-between;
-
 align-items:center;background:#f9fafb;
-
 padding:8px;border-radius:10px;margin:8px 0;
-
 }
-
-
 
 .controls button {
-
 background:#e5e7eb;border:none;
-
 padding:4px 8px;border-radius:6px;
-
 cursor:pointer;
-
 }
-
-
 
 .footer-carrito {margin-top:auto;padding-top:10px;}
 
-
-
 .total {font-size:20px;font-weight:bold;margin-bottom:10px;}
 
-
-
 .btn2 {
-
 width:100%;padding:12px;border:none;
-
 border-radius:10px;margin-top:5px;
-
 cursor:pointer;font-size:14px;
-
 }
 
-
-
 .whatsapp {background:#25D366;color:white;}
-
 .vaciar {background:#dc3545;color:white;}
-
 .ver {background:#0d6efd;color:white;}
-
-
 
   /* TODO TU CSS ACTUAL */
 
-
-
 /* ===== BOTONES WHATSAPP PRO ===== */
 
-
-
 .vendedores {
-
 display:flex;
-
 flex-direction:column;
-
 gap:10px;
-
 margin-top:10px;
-
 }
-
-
 
 .vendedores button {
-
 display:flex;
-
 align-items:center;
-
 justify-content:center;
-
 gap:8px;
-
 padding:12px;
-
 border-radius:12px;
-
 border:none;
-
 font-weight:bold;
-
 font-size:14px;
-
 cursor:pointer;
-
 color:white;
-
 background:linear-gradient(135deg,#25D366,#128C7E);
-
 box-shadow:0 4px 12px rgba(0,0,0,0.25);
-
 transition:all 0.25s ease;
-
 }
-
-
 
 /* efecto hover */
-
 .vendedores button:hover {
-
 transform:scale(1.05);
-
 box-shadow:0 8px 18px rgba(0,0,0,0.35);
-
 }
-
-
 
 /* efecto click */
-
 .vendedores button:active {
-
 transform:scale(0.95);
-
 }
-
-
 
 /* ===== BOTONES WHATSAPP PRO UNIVERSAL ===== */
 
-
-
 .btn2.whatsapp {
-
 background: linear-gradient(135deg,#25D366,#128C7E);
-
 color:white;
-
 font-weight:bold;
-
 display:flex;
-
 align-items:center;
-
 justify-content:center;
-
 gap:8px;
-
 border-radius:14px;
-
 box-shadow:0 4px 12px rgba(0,0,0,0.25);
-
 transition:all 0.3s ease;
-
 }
-
-
 
 /* hover */
-
 .btn2.whatsapp:hover {
-
 transform:scale(1.05);
-
 box-shadow:0 8px 18px rgba(0,0,0,0.35);
-
 }
-
-
 
 /* click */
-
 .btn2.whatsapp:active {
-
 transform:scale(0.95);
-
 }
 
-
-
 .logo img{
-
 height:40px;
-
 object-fit:contain;
-
 }
-
-
 
 .logo img{
-
 height:45px;
-
 filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
-
 }
-
-
 
 /* ===== FOOTER ===== */
 
-
-
 .footer-info{
-
 margin-top:40px;
-
 background:linear-gradient(135deg,#0f172a,#111827);
-
 color:white;
-
 padding:40px 20px 20px;
-
 }
-
-
 
 .footer-grid{
-
 display:grid;
-
 grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-
 gap:30px;
-
 max-width:1200px;
-
 margin:auto;
-
 }
-
-
 
 .footer-grid h3{
-
 margin-bottom:12px;
-
 font-size:18px;
-
 }
-
-
 
 .footer-grid p{
-
 color:#d1d5db;
-
 line-height:1.6;
-
 }
-
-
 
 .footer-link{
-
 display:block;
-
 color:#e5e7eb;
-
 text-decoration:none;
-
 margin:8px 0;
-
 transition:0.25s;
-
 }
-
-
 
 .footer-link:hover{
-
 color:#25D366;
-
 transform:translateX(5px);
-
 }
-
-
 
 .footer-copy{
-
 text-align:center;
-
 margin-top:30px;
-
 padding-top:20px;
-
 border-top:1px solid rgba(255,255,255,0.1);
-
 font-size:13px;
-
 color:#9ca3af;
-
 }
-
   
-
-
-
-
 
 
 
 /* Características y precios del catálogo. */
-
 .card {display:flex;flex-direction:column;min-width:0;}
-
 .card .nombre-producto {font-size:14px;line-height:1.5;overflow-wrap:anywhere;}
-
 .card .price {margin:8px 0 14px;}
-
 .acciones-producto {margin-top:auto;}
-
 .caracteristicas {margin:0 0 14px;text-align:left;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;}
-
 .caracteristicas summary {padding:12px 2px;font-size:13px;font-weight:700;color:#0f172a;cursor:pointer;}
-
 .caracteristicas summary:focus-visible {outline:2px solid #16a34a;outline-offset:3px;}
-
 .caracteristicas ul {margin:0 0 14px;padding-left:20px;max-height:340px;overflow-y:auto;overscroll-behavior:contain;}
-
 .caracteristicas li {font-size:13px;line-height:1.65;color:#475569;margin:0 8px 9px 0;overflow-wrap:anywhere;}
-
 .sin-imagen {height:160px;display:grid;place-items:center;background:#f1f5f9;border-radius:12px;color:#64748b;font-size:13px;}
-
 [hidden] {display:none!important;}
-
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-
 .logo-texto {font-size:24px;font-weight:800;letter-spacing:-.04em;}
-
 .actualizacion-catalogo {margin:0 20px 16px;color:#64748b;font-size:13px;}
-
 .sin-resultados {grid-column:1/-1;text-align:center;padding:32px;color:#64748b;}
-
 .panel {width:min(430px,100vw);box-sizing:border-box;}
-
 .item {gap:8px;flex-wrap:wrap;}
-
 .item>div:first-child {flex:1 1 100%;font-size:13px;line-height:1.4;}
-
 .item small {display:block;margin-top:5px;color:#64748b;}
-
 .item .controls {white-space:nowrap;}
-
 .controls button {min-width:32px;min-height:32px;}
-
 .container {align-items:start;}
-
 @media(max-width:460px) {.topbar {gap:10px;}.topbar input {min-width:0;width:45%;box-sizing:border-box;}.logo-texto {font-size:21px;}}
 
-
-
 /* Catálogo por marcas: cuadrículas estáticas, sin carruseles. */
-
 .catalogo-marcas {max-width:1400px;margin:0 auto;padding:28px 20px 40px;}
-
 .catalogo-intro {margin-bottom:32px;}
-
 .catalogo-intro h1 {margin:0 0 10px;color:#0f172a;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;scroll-margin-top:190px;}
-
 .catalogo-por-marcas {display:block;}
-
 .grupo-marca {margin-bottom:40px;}
-
 .encabezado-marca {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 0 14px;margin-bottom:20px;border-bottom:2px solid #e2e8f0;}
-
 .encabezado-marca h2 {margin:0;font-size:23px;font-weight:800;color:#0f172a;letter-spacing:.015em;}
-
 .encabezado-marca span {font-size:13px;color:#64748b;}
-
 .productos-marca {display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;align-items:start;}
-
 .productos-marca .card {box-sizing:border-box;background:#fff;backdrop-filter:none;}
-
 .productos-marca .card img {background:#fff;}
-
 .productos-marca .card:hover {transform:translateY(-3px);}
-
 .productos-marca .nombre-producto {min-height:42px;}
-
 .catalogo-por-marcas .sin-resultados {margin:0;background:#fff;border-radius:16px;}
-
 @media(max-width:700px) {
-
   .catalogo-marcas {padding:22px 14px 30px;}
-
   .productos-marca {gap:14px;}
-
   .encabezado-marca h2 {font-size:21px;}
-
   .grupo-marca {margin-bottom:32px;}
-
 }
-
 @media(max-width:460px) {
-
   .productos-marca {grid-template-columns:minmax(0,1fr);}
-
   .catalogo-intro h1 {scroll-margin-top:310px;}
-
 }
-
-
 
 .precio-anterior { margin: 8px 0 0; color: #64748b; font-size: 14px; }
 
-
-
 /* ===== PALETA NAVIDEÑA ===== */
-
 :root {
-
   --pino-oscuro: #102e23;
-
   --pino: #194b36;
-
   --pino-claro: #246347;
-
   --granate: #8e293a;
-
   --granate-oscuro: #702030;
-
   --dorado: #d7ac5d;
-
   --dorado-claro: #f8e7bc;
-
   --marfil: #faf5e9;
-
   --borde: #e7d9bc;
-
   --tinta: #21352b;
-
   --secundario: #546454;
-
 }
-
-
 
 body { background: var(--marfil); color: var(--tinta); }
 
-
-
 .barra-superior {
-
   background: var(--granate-oscuro);
-
   color: #fff7e8;
-
 }
-
 .barra-superior a, .whatsapp-superior-boton { color: inherit; }
 
-
-
 header {
-
   background: linear-gradient(115deg, var(--pino-oscuro), var(--pino));
-
   border-bottom: 3px solid var(--dorado);
-
   box-shadow: 0 5px 18px rgb(16 46 35 / 20%);
-
 }
-
 .filtro-select-wrap label { color: var(--dorado-claro); }
-
 .topbar input, .filtro-select-wrap select { color: var(--tinta); }
-
 .btn-limpiar-filtros:hover { background: var(--dorado-claro); color: var(--pino-oscuro); }
-
 .topbar input:focus-visible, .filtro-select-wrap select:focus-visible,
-
 .btn-limpiar-filtros:focus-visible {
-
   outline: 2px solid var(--dorado);
-
   outline-offset: 3px;
-
 }
-
-
 
 .catalogo-intro {
-
   padding: 18px 22px;
-
   border: 1px solid var(--borde);
-
   border-inline-start: 5px solid var(--granate);
-
   border-radius: 14px;
-
   background: linear-gradient(105deg, #fffdf7, #f7e8c7);
-
 }
-
 .catalogo-intro h1 { margin: 0; color: var(--pino-oscuro); }
-
 .encabezado-marca { border-color: var(--dorado); }
-
 .encabezado-marca h2 { color: var(--pino); }
-
 .encabezado-marca span, .precio-anterior, .sin-resultados { color: var(--secundario); }
 
-
-
 .productos-marca .card {
-
   border-color: var(--borde);
-
   box-shadow: 0 5px 16px rgb(61 42 20 / 8%);
-
 }
-
 .productos-marca .card:hover { box-shadow: 0 9px 24px rgb(61 42 20 / 14%); }
-
 .card .nombre-producto { color: var(--tinta); }
-
 .price, .total { color: var(--pino); }
-
 .caracteristicas { border-color: var(--borde); }
-
 .caracteristicas summary { color: var(--pino); }
-
 .caracteristicas summary:focus-visible { outline-color: var(--pino-claro); }
-
 .caracteristicas li, .sin-imagen { color: var(--secundario); }
-
 .sin-imagen, .item { background: var(--marfil); }
 
-
-
 .btn, .badge, .vaciar { background: var(--granate); }
-
 .btn:hover, .vaciar:hover { background: var(--granate-oscuro); }
-
 .buy, .whatsapp, .btn2.whatsapp, .vendedores button {
-
   background: linear-gradient(135deg, var(--pino-claro), var(--pino));
-
 }
-
 .buy:hover, .btn2.whatsapp:hover, .vendedores button:hover { background: var(--pino-oscuro); }
 
-
-
 #abrirCarrito {
-
   background: var(--pino-oscuro);
-
   border: 2px solid var(--dorado);
-
   cursor: pointer;
-
 }
-
 #contador { background: var(--granate); }
-
 .panel { background: #fffdf7; }
-
 .panel h3 { color: var(--pino-oscuro); }
-
 .controls button, .ver { background: var(--dorado-claro); color: var(--pino-oscuro); }
 
-
-
 .whatsapp-superior-menu, .whatsapp-superior-menu::before { background: #fffdf7; }
-
 .whatsapp-superior-menu { color: var(--tinta); border-color: var(--borde); }
-
 .whatsapp-superior-titulo { border-color: var(--borde); }
-
 .whatsapp-superior-vendedor { color: var(--pino-oscuro); }
-
 .whatsapp-superior-vendedor:hover { background: #edf5ed; }
-
 .whatsapp-superior-titulo span, .whatsapp-superior-vendedor-datos span { color: var(--secundario); }
 
-
-
 .footer-info { background: var(--pino-oscuro); }
-
 .footer-grid h3, .footer-link:hover { color: var(--dorado-claro); }
 
-
-
 /* ===== REGALOS DE NAVIDAD ===== */
-
 .catalogo-intro {
-
   position: relative;
-
   isolation: isolate;
-
   overflow: hidden;
-
   padding: 26px 30px;
-
   background: linear-gradient(105deg, #fffdf7 10%, #f8e7bc 100%);
-
 }
-
 .titulo-navidad {
-
   margin: 0 0 7px;
-
   color: var(--granate-oscuro);
-
   font-size: clamp(26px, 4vw, 46px);
-
   font-family: Georgia, serif;
-
   font-weight: 700;
-
   letter-spacing: -.035em;
-
 }
-
 .catalogo-intro h1 { font-size: clamp(17px, 2vw, 22px); letter-spacing: -.015em; }
-
 .ideas-regalo {
-
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 8px;
-
   margin-top: 17px;
-
 }
-
 .idea-regalo {
-
   padding: 8px 13px;
-
   border: 1px solid #b38d52;
-
   border-radius: 999px;
-
   background: #fffdf7;
-
   color: var(--pino-oscuro);
-
   font: inherit;
-
   font-size: 13px;
-
   font-weight: 650;
-
   cursor: pointer;
-
 }
-
 .idea-regalo:hover { background: var(--dorado-claro); }
-
 .idea-regalo[aria-pressed="true"] {
-
   background: var(--pino);
-
   border-color: var(--pino);
-
   color: white;
-
 }
-
 .idea-regalo:focus-visible { outline: 2px solid var(--granate); outline-offset: 2px; }
-
 .adornos-navidad {
-
   position: absolute;
-
   top: 0;
-
   right: 0;
-
   width: 255px;
-
   height: 100%;
-
   z-index: -1;
-
   pointer-events: none;
-
 }
-
 .rama-navidad {
-
   position: absolute;
-
   width: 210px;
-
   height: 50px;
-
   transform-origin: right center;
-
   clip-path: polygon(0 50%, 28% 21%, 23% 39%, 48% 7%, 39% 33%, 68% 3%, 58% 29%, 87% 0, 76% 28%, 100% 14%, 100% 78%, 76% 67%, 87% 98%, 58% 72%, 68% 97%, 39% 67%, 48% 91%, 23% 61%, 28% 78%);
-
   background: linear-gradient(0deg, #1c4a36 0%, #356248 46%, #7b8558 49%, #7b8558 52%, #537351 54%, #24513a 100%);
-
 }
-
 .rama-navidad:first-child { top: -19px; right: -10px; transform: rotate(-20deg); }
-
 .rama-navidad:nth-child(2) { top: -14px; right: -16px; width: 134px; transform: rotate(-52deg); opacity: .85; }
-
 .destello-navidad { position: absolute; color: #986812; font-size: 24px; line-height: 1; }
-
 .destello-navidad:nth-child(3) { top: 26px; right: 178px; }
-
 .destello-navidad:nth-child(4) { top: 76px; right: 89px; font-size: 16px; }
-
 .etiqueta-oferta {
-
   display: inline-block;
-
   position: absolute;
-
   top: 19px;
-
   left: 19px;
-
   z-index: 1;
-
   padding: 3px 8px;
-
   border: 1px solid #cda453;
-
   border-radius: 6px;
-
   background: var(--dorado-claro);
-
   color: var(--granate-oscuro);
-
   font-size: 12px;
-
   font-weight: 700;
-
   vertical-align: 1px;
-
 }
-
 @media (max-width: 700px) {
-
   .catalogo-intro { padding: 17px 15px; }
-
   .titulo-navidad { padding-inline-end: 34px; }
-
   .ideas-regalo { gap: 6px; margin-top: 12px; }
-
   .idea-regalo { padding: 7px 9px; font-size: 12px; }
-
   .adornos-navidad { transform: scale(.42); transform-origin: top right; }
-
 }
-
-
 
 .outlet-navideno {
-
   margin-bottom: 40px;
-
   padding: clamp(14px, 2.5vw, 26px);
-
   border: 1px solid var(--dorado);
-
   border-radius: 16px;
-
   background: #fff9eb;
-
   scroll-margin-top: 190px;
-
 }
-
 .outlet-navideno h2 { color: var(--granate-oscuro); }
-
 .acceso-outlet {
-
   display: inline-block;
-
   margin-top: 12px;
-
   padding: 8px 14px;
-
   border-radius: 999px;
-
   background: var(--granate);
-
   color: #fff;
-
   font-weight: 700;
-
 }
-
 @media (max-width: 460px) {
-
   .outlet-navideno { scroll-margin-top: 260px; }
-
 }
-
-
 
 .portada-outlet {
-
   margin-bottom: 24px;
-
   padding: clamp(18px, 4vw, 34px);
-
   border-radius: 16px;
-
   color: #fffaf0;
-
   background: linear-gradient(125deg, #531925, #87283d);
-
 }
-
 .portada-outlet h2 { margin: 0; font: 700 clamp(30px, 5vw, 52px)/1.1 Georgia, serif; }
-
 .portada-outlet p { margin: 8px 0 0; }
-
 .portada-outlet .acceso-outlet { background: #f8e2ab; color: #531925; }
-
 .destacados-outlet {
-
   display: grid;
-
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-
   gap: 10px;
-
   margin: 18px 0 0;
-
   padding: 0;
-
   list-style: none;
-
 }
-
 .destacados-outlet a {
-
   display: flex;
-
   flex-wrap: wrap;
-
   justify-content: space-between;
-
   gap: 5px 14px;
-
   padding: 10px 12px;
-
   border: 1px solid #d8a2ac;
-
   border-radius: 10px;
-
   color: inherit;
-
   background: #ffffff12;
-
 }
-
 .destacados-outlet strong { color: #ffe5a2; white-space: nowrap; }
-
 .categorias-outlet { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-
 .categorias-outlet a { padding: 6px 12px; border: 1px solid var(--granate); color: var(--granate-oscuro); border-radius: 999px; }
-
 .categoria-outlet + .categoria-outlet { margin-top: 24px; }
-
 .categoria-outlet h3 { margin: 0 0 12px; color: var(--pino-oscuro); }
-
 .categoria-outlet, .outlet-navideno .card { scroll-margin-top: inherit; }
-
 .ahorro-outlet { margin: 0 0 12px; color: var(--granate-oscuro); font-size: 13px; font-weight: 700; }
 
+.cabecera-categoria-outlet { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.cabecera-categoria-outlet h3 { margin:0; }
+.controles-outlet { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.controles-outlet button {
+  min-height:44px; min-width:44px; padding:6px 12px;
+  border:1px solid var(--granate); border-radius:999px;
+  background:#fffdf7; color:var(--granate-oscuro); font:inherit; font-weight:700; cursor:pointer;
+}
+.controles-outlet button:disabled { opacity:.45; cursor:default; }
+.controles-outlet button:focus-visible, .carrusel-outlet:focus-visible { outline:2px solid var(--pino); outline-offset:2px; }
+.carrusel-outlet {
+  display:flex; align-items:stretch; overflow-x:auto;
+  scroll-snap-type:x mandatory; padding:4px 3px 12px;
+}
+.carrusel-outlet > .card { flex:0 0 calc((100% - 40px) / 3); scroll-snap-align:start; min-width:0; }
+@media (max-width:850px) {
+  .carrusel-outlet > .card { flex-basis:calc((100% - 20px) / 2); }
+}
+@media (max-width:580px) {
+  .carrusel-outlet > .card { flex-basis:84%; }
+}
 </style>
-
 </head>
-
   
-
 <body>
-
-
 
 <!-- ===== FRANJA INFORMATIVA SUPERIOR ===== -->
 
-
-
 <div class="barra-superior">
-
-
 
   <div class="barra-superior-contenido">
 
-
-
     <div class="barra-superior-item">
-
       🚚 Envíos a toda Bolivia
-
     </div>
-
-
 
     <div class="barra-superior-item whatsapp-superior-wrap">
-
       <button class="whatsapp-superior-boton" type="button" id="btnWhatsappSuperior" aria-expanded="false" aria-controls="menuWhatsappSuperior">
-
         💬 Atención por WhatsApp <span class="whatsapp-superior-flecha">▾</span>
-
       </button>
-
       <div class="whatsapp-superior-menu" id="menuWhatsappSuperior" aria-hidden="true">
-
         <div class="whatsapp-superior-titulo">
-
           <strong>🟢 Asesores disponibles</strong>
-
           <span>Elige un vendedor para conversar</span>
-
         </div>
-
         <div id="listaWhatsappSuperior"></div>
-
       </div>
-
     </div>
 
-
-
     <div class="barra-superior-item">
-
       🔒 Compra segura
-
     </div>
-
-
 
     <div class="barra-superior-item">
-
       📍 Cochabamba, Bolivia
-
     </div>
-
-
 
   </div>
 
-
-
 </div>
-
   
-
 <header>
-
 <div class="topbar">
-
 <div class="logo">
-
 <img src="img/logo.png" alt="Smart GSM" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-texto" hidden>Smart GSM</span>
-
 </div>
-
 <input type="text" id="buscador" placeholder="Buscar producto o característica…" aria-label="Buscar producto o característica">
-
 </div>
-
-
 
 <!-- ===== FILTROS DESPLEGABLES ===== -->
-
 <div id="filtros" class="filtros-desplegables">
-
   <div class="filtro-select-wrap">
-
     <label for="filtroMarca">Marca</label>
-
     <select id="filtroMarca" aria-label="Filtrar por marca">
-
       <option value="">Todas las marcas</option>
-
       <option value="divoom">Divoom</option>
-
       <option value="xiaomi">Xiaomi</option>
-
       <option value="honor">Honor</option>
-
       <option value="realme">Realme</option>
-
       <option value="tronsmart">Tronsmart</option>
-
       <option value="onn">Onn</option>
-
       <option value="mibro">Mibro</option>
-
       <option value="amazon">Amazon</option>
-
       <option value="imilab">Imilab</option>
-
     </select>
-
   </div>
-
-
 
   <div class="filtro-select-wrap">
-
     <label for="filtroCategoria">Categoría</label>
-
     <select id="filtroCategoria" aria-label="Filtrar por categoría">
-
       <option value="">Todas las categorías</option>
-
       <option value="audifonos">🎧 Audífonos</option>
-
       <option value="parlantes">🔊 Parlantes</option>
-
       <option value="relojes">⌚ Relojes</option>
-
       <option value="cargadores">🔌 Cargadores</option>
-
       <option value="powerbanks">🔋 Power Banks</option>
-
       <option value="camaras">📷 Cámaras</option>
-
       <option value="hogar">🏠 Hogar</option>
-
       <option value="television">📺 Entretenimiento</option>
-
       <option value="otros">➕ Otros</option>
-
     </select>
-
   </div>
-
-
 
   <button type="button" class="btn-limpiar-filtros" id="limpiarFiltros">Limpiar filtros</button>
-
 </div>
-
 </header>
-
-
-
 
 
 <!-- ===== HERO BANNER PRINCIPAL ===== -->
 
 
 
-
-
-
-
 <div id="overlay" onclick="cerrarPanel()"></div>
 
-
-
 <button id="abrirCarrito" onclick="togglePanel()">
-
 🛒 <span id="contador">0</span>
-
 </button>
 
-
-
 <main class="catalogo-marcas">
-
   <section class="portada-outlet" id="portadaOutlet" aria-labelledby="tituloPortadaOutlet" hidden>
-
     <h2 id="tituloPortadaOutlet">Outlet navideño</h2>
-
     <p id="resumenOutlet"></p>
-
     <a class="acceso-outlet" href="#outlet-navideno">Ver todas las ofertas</a>
-
     <ul class="destacados-outlet" id="destacadosOutlet" aria-label="Ofertas destacadas"></ul>
-
   </section>
-
   <div class="catalogo-intro">
-
     <div class="adornos-navidad" aria-hidden="true">
-
       <span class="rama-navidad"></span><span class="rama-navidad"></span>
-
       <span class="destello-navidad">✦</span><span class="destello-navidad">✦</span>
-
     </div>
-
     <p class="titulo-navidad">Regalos de Navidad</p>
-
     <h1 id="tituloCatalogo" aria-live="polite">Catálogo por marcas</h1>
-
     <div class="ideas-regalo" role="group" aria-label="Accesos directos por categoría">
-
       <button class="idea-regalo" type="button" data-idea="parlantes" aria-pressed="false">Parlantes para celebrar juntos</button>
-
       <button class="idea-regalo" type="button" data-idea="relojes" aria-pressed="false">Relojes para acompañar cada meta</button>
-
       <button class="idea-regalo" type="button" data-idea="audifonos" aria-pressed="false">Audífonos para sentir cada canción</button>
-
       <button class="idea-regalo" type="button" data-idea="hogar" aria-pressed="false">Regalos para un hogar más acogedor</button>
-
     </div>
-
   </div>
-
   <section class="outlet-navideno" id="outlet-navideno" aria-labelledby="tituloOutlet" hidden>
-
     <div class="encabezado-marca">
-
       <h2 id="tituloOutlet">Outlet navideño</h2>
-
     </div>
-
     <nav class="categorias-outlet" id="categoriasOutlet" aria-label="Categorías del outlet"></nav>
-
     <div id="productosOutlet"></div>
-
   </section>
-
   <div class="catalogo-por-marcas" id="productos"></div>
-
 </main>
 
-
-
 <div class="panel" id="panel">
-
 <h3>🧾 Pedido</h3>
-
 <div id="lista"></div>
 
-
-
 <div class="footer-carrito">
-
 <div class="total">💰 Total: Bs <span id="total">0</span></div>
-
-
 
 <button class="btn2 ver" onclick="verPedido()">🧾 Ver pedido</button>
 
-
-
 <div id="whatsappVendedores" style="display:flex;flex-direction:column;gap:6px;"></div>
 
-
-
 <button class="btn2 vaciar" onclick="vaciar()">🗑 Vaciar</button>
-
 </div>
-
 </div>
-
-
-
 
 
 <script>
-
 // TIPO DE CAMBIO: modificar únicamente este valor (bolivianos por USD).
-
-const cambio = 12.05;
-
+const cambio = 12.10;
 let cart={};
 
-
-
 let vendedores = [
-
 {nombre:"Jhamila Mercado", numero:"59165391540"},
-
 {nombre:"Viviana Villarroel", numero:"59160702593"},
-
 {nombre:"Judith Guillén", numero:"59160395920"},
-
 {nombre:"Fabiola Gonzales", numero:"59169484826"},
-
 {nombre:"Elmer Condori", numero:"59160751226"},
-
 {nombre:"Janeth Flores", numero: "59165390731"},
-
 {nombre:"Fedor Villegas", numero:"59170341190"}
-
 ];
 
 
 
-
-
-
-
 function renderizarWhatsappSuperior(){
-
   const lista = document.getElementById("listaWhatsappSuperior");
-
   if(!lista) return;
-
   lista.innerHTML = vendedores.map(v => `
-
     <button class="whatsapp-superior-vendedor" type="button" onclick="contactarVendedorSuperior('${v.numero}','${v.nombre}')">
-
       <span class="whatsapp-superior-vendedor-datos">
-
         <strong>${v.nombre}</strong>
-
         <span>+${v.numero}</span>
-
       </span>
-
       <span class="whatsapp-superior-icono" aria-hidden="true">💬</span>
-
     </button>
-
   `).join("");
-
 }
-
-
 
 function alternarWhatsappSuperior(){
-
   const wrap = document.querySelector(".whatsapp-superior-wrap");
-
   const boton = document.getElementById("btnWhatsappSuperior");
-
   const menu = document.getElementById("menuWhatsappSuperior");
-
   if(!wrap || !boton || !menu) return;
-
   const abierto = wrap.classList.toggle("abierto");
-
   boton.setAttribute("aria-expanded", String(abierto));
-
   menu.setAttribute("aria-hidden", String(!abierto));
-
 }
-
-
 
 function cerrarWhatsappSuperior(){
-
   const wrap = document.querySelector(".whatsapp-superior-wrap");
-
   const boton = document.getElementById("btnWhatsappSuperior");
-
   const menu = document.getElementById("menuWhatsappSuperior");
-
   wrap?.classList.remove("abierto");
-
   boton?.setAttribute("aria-expanded", "false");
-
   menu?.setAttribute("aria-hidden", "true");
-
 }
-
-
 
 function contactarVendedorSuperior(numero,nombre){
-
   const mensaje = `Hola ${nombre}, vi el catálogo de Smart GSM Bolivia y quisiera recibir más información.`;
-
   window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener");
-
   cerrarWhatsappSuperior();
-
 }
 
-
-
 document.addEventListener("DOMContentLoaded", () => {
-
   renderizarWhatsappSuperior();
-
   document.getElementById("btnWhatsappSuperior")?.addEventListener("click", event => {
-
     event.stopPropagation();
-
     alternarWhatsappSuperior();
-
   });
-
   document.getElementById("menuWhatsappSuperior")?.addEventListener("click", event => event.stopPropagation());
-
 });
-
-
 
 document.addEventListener("click", cerrarWhatsappSuperior);
-
 document.addEventListener("keydown", event => {
-
   if(event.key === "Escape") cerrarWhatsappSuperior();
-
 });
-
-
-
 
 
 // Fuente: lista del 24/11/2026, hoja Accesorios Por Mayor.
-
 // Precio en Bs: columna Q; oferta en Bs: columna S. Disponibilidad: columna T.
-
 // Los importes en Bs se dividen entre cambio para conservar la conversión y el carrito existentes.
-
 // Altas de Hoja1 de accesorios 01-12-2026.xlsx con precios de detalle CBBA.
-
 // [nombre, precio USD, agotado, imagen, precio anterior, características, marca, categoría]
-
 let productos=[
   [
     "1MORE PISTON FIT E1009",
@@ -2551,10 +1450,10 @@ let productos=[
   ],
   [
     "BASEUS F01A WIRELESS MOUSE",
-    19.0,
+    13.966942148760332,
     false,
     "img/024-baseusf01awirelessmouse.jpeg",
-    null,
+    18.925619834710744,
     [
       "Conexión inalámbrica de 2,4 GHz: con alcance de hasta 20 metros.",
       "Sensibilidad ajustable hasta 1600 DPI: tres niveles para adaptar la velocidad del cursor.",
@@ -3630,10 +2529,10 @@ let productos=[
   ],
   [
     "WANBO T6 MAX",
-    190.0,
+    179.25619834710744,
     false,
     "img/099-wanbot6max.png",
-    null,
+    253.96694214876032,
     [
       "Resolución Full HD 1080p: imagen detallada y compatibilidad con reproducción de contenido 4K.",
       "Brillo de 650 lúmenes ANSI: cifra indicada para esta versión.",
@@ -3646,10 +2545,10 @@ let productos=[
   ],
   [
     "WANBO TT",
-    190.0,
+    179.25619834710744,
     false,
     "img/100-wanbott.jpeg",
-    null,
+    253.96694214876032,
     [
       "Resolución nativa Full HD de 1920 × 1080: admite contenido 4K y proyecta imágenes de 40 a 120 pulgadas.",
       "Brillo de 650 lúmenes ANSI: para disfrutar películas y contenido multimedia con buena iluminación de imagen.",
@@ -4150,10 +3049,10 @@ let productos=[
   ],
   [
     "XIAOMI LCD WRITING TABLET 13.5 EDITION COLOR",
-    24.0,
+    14.958677685950414,
     false,
     "img/155-xiaomilcdwritingtablet135editioncolor.png",
-    null,
+    23.884297520661157,
     [
       "Pantalla LCD de 13,5 pulgadas con trazos multicolor: utiliza zonas de distintos tonos para escribir y dibujar.",
       "Escritura sensible a la presión: permite crear trazos más gruesos al presionar con mayor fuerza.",
@@ -4498,10 +3397,10 @@ let productos=[
   ],
   [
     "XIAOMI MI WIRELESS MOUSE 3",
-    17.5,
+    10.991735537190083,
     false,
     "img/194-xiaomimiwirelessmouse3.jpeg",
-    null,
+    17.43801652892562,
     [
       "Conectividad inalámbrica Dual Mode: conexión mediante Bluetooth y receptor USB de 2,4 GHz, compatible con hasta tres dispositivos emparejados.",
       "Sensor óptico PixArt de 1200 DPI: proporciona movimientos precisos, rápidos y estables para actividades de oficina, estudio y navegación.",
@@ -5501,10 +4400,10 @@ let productos=[
   ],
   [
     "XIAOMI WIRELESS MOUSE LITE",
-    12.5,
+    6.9421487603305785,
     false,
     "img/290-xiaomiwirelessmouselite.jpeg",
-    null,
+    12.479338842975206,
     [
       "Conexión inalámbrica de 2,4 GHz: transmisión estable mediante receptor USB Nano, sin cables que interfieran con el espacio de trabajo.",
       "Sensor óptico de precisión de 1000 DPI: seguimiento preciso del cursor, ideal para tareas de oficina, estudios y navegación.",
@@ -5517,10 +4416,10 @@ let productos=[
   ],
   [
     "XIAOMI WIRELESS MOUSE LITE 2",
-    14.5,
+    7.933884297520661,
     false,
     "img/291-xiaomiwirelessmouselite2.jpeg",
-    null,
+    14.462809917355372,
     [
       "Conexión inalámbrica de 2,4 GHz: transmisión estable mediante receptor USB Nano, que ofrece libertad de movimiento sin cables.",
       "Sensor óptico de precisión de 1000 DPI: permite un seguimiento preciso y fluido del cursor para trabajar, estudiar y navegar.",
@@ -5964,933 +4863,514 @@ let productos=[
     "cuidado-personal"
   ]
 ];
-
 const aliasProductos={
-
   "1morepistonfit": "1morepistonfite1009",
-
   "aircompressoreco": "70maiaircompressoreco",
-
   "appledualusbcport35w": "appledualusbcport35wcompactpoweradapter",
-
   "honorchoiceearbudsclip": "honorearbudsclip",
-
   "budspro2r": "oneplusbudspro2r",
-
   "xiaomi3abraidedusbctoc1m": "xiaomi3abraidedusbctousbccable1m",
-
   "xiaomiairfryer65l": "xiaomiairfryer65l220v",
-
   "xiaomiinsulatedwaterbootle": "xiaomiinsulatedwaterbottle",
-
   "xiaomimilcdwritingtablet135editioncolor": "xiaomilcdwritingtablet135editioncolor",
-
   "xiaomimiwirelessoutdoorsecuritycamera1080p": "xiaomimiwirelessoutdoorseguritycamera1080p",
-
   "xiaomimiwirelessoutdoorsecuritycamera1080pset": "xiaomimiwirelessoutdoorseguritycamera1080pset",
-
   "xiaomimultifunctioncampinglantern": "xiaomimultifuncioncampinglantern",
-
   "xiaomimultifunctionflashlight": "xiaomimultifuncionflashlight",
-
   "xiaomimultifuncionalhotpotcooker6l": "xiaomimultifunctionalhotpotcooker6l",
-
   "xiaominightlight3": "xiaominightlight3gl",
-
   "xiaomiredmibuds6active": "xiaomiredmibuds6activeglobal",
-
   "xiaomiredmiheadphonesneo": "xiaomiredmiheadphoneneo",
-
   "xiaomisoundoutdoor30w": "xiaomisoundoutdoor",
-
   "xiaomismartkettle2pro": "xiaomismartelectrickettle2pro",
-
   "xiaominightlight3gl": "xiaominightlight3gl",
-
   "xiaominghtlight3gl": "xiaominightlight3gl"
-
 };
-
 const etiquetasCategorias={
-
   "audifonos": "Audífonos",
-
   "auto": "Accesorios para auto",
-
   "asistentes": "Asistentes inteligentes",
-
   "hogar": "Hogar",
-
   "cargadores": "Cargadores",
-
   "accesorios": "Accesorios",
-
   "computacion": "Computación",
-
   "parlantes": "Parlantes",
-
   "video": "Video",
-
   "relojes": "Relojes",
-
   "camaras": "Cámaras de seguridad",
-
   "television": "TV y streaming",
-
   "lapices": "Lápices digitales",
-
   "proyectores": "Proyectores",
-
   "powerbanks": "Power banks",
-
   "cocina": "Cocina",
-
   "cuidado-personal": "Cuidado personal",
-
   "routers": "Routers y Wi-Fi",
-
   "gafas": "Gafas y lentes",
-
   "aspiradoras": "Aspiradoras",
-
   "infladores": "Infladores",
-
   "herramientas": "Herramientas"
-
 };
-
-
 
 function escaparHTML(valor) {
-
   return String(valor ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
 }
-
-
 
 function normalizar(valor) {
-
   return String(valor).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-
 }
-
-
 
 function precioBs(precioUsd) {
-
   return Math.round((Number(precioUsd) * cambio + Number.EPSILON) * 1e8) / 1e8;
-
 }
-
-
 
 function precioUnitarioBs(precioUsd) {
-
   return Math.round(precioBs(precioUsd));
-
 }
-
-
 
 function formatoBs(valor) {
-
   return Number(valor).toLocaleString("es-BO", {maximumFractionDigits: 0});
-
 }
-
-
 
 function buscarProducto(nombre) {
-
   const clave = normalizar(nombre);
-
   const canonico = aliasProductos[clave] || clave;
-
   return productos.find(p => normalizar(p[0]) === canonico);
-
 }
-
 // Fotos originales disponibles en el sitio para archivos nuevos aún no subidos.
-
 const imagenesAlternativas = {
-
   "img/268-xiaomisoundpocket.jpeg": "img/soundpocket.png",
-
   "img/271-xiaomistrawmug.jpeg": "img/strawmug.png",
-
   "img/272-xiaomisuperslimmagneticpowerbank5000mah.jpeg": "img/superslimmagneticpowerbank5000mah.png",
-
   "img/273-xiaomitoaster.jpeg": "img/xiomitoaster.png"
-
 };
 
-
-
 function imagenNoDisponible(img) {
-
   const alternativa = imagenesAlternativas[img.getAttribute("src")];
-
   if (alternativa && !img.dataset.alternativaUsada) {
-
     img.dataset.alternativaUsada = "true";
-
     img.src = alternativa;
-
     return;
-
   }
-
   img.hidden = true;
-
   if (img.nextElementSibling?.classList.contains("sin-imagen")) img.nextElementSibling.hidden = false;
-
 }
-
-
 
 function addProducto(indice) {
-
   const p = productos[indice];
-
   if (p && !p[2]) add(p[0], p[1]);
-
 }
-
-
 
 function comprarProducto(indice) {
-
   const p = productos[indice];
-
   if (p && !p[2]) comprar(p[0], p[1]);
-
 }
-
-
 
 function inicializarFiltros() {
-
   const marcas = [...new Set(productos.map(p => p[6]))].sort((a,b) => a.localeCompare(b, "es"));
-
   document.getElementById("filtroMarca").innerHTML = '<option value="">Todas las marcas</option>' + marcas.map(m => `<option value="${escaparHTML(m.toLowerCase())}">${escaparHTML(m)}</option>`).join("");
-
   const categorias = [...new Set(productos.map(p => p[7]))].sort((a,b) => etiquetasCategorias[a].localeCompare(etiquetasCategorias[b], "es"));
-
   document.getElementById("filtroCategoria").innerHTML = '<option value="">Todas las categorías</option>' + categorias.map(c => `<option value="${c}">${etiquetasCategorias[c]}</option>`).join("");
-
 }
-
-
 
 function cambiarProducto(indice, cantidad) {
-
   const p = productos[indice];
-
   if (p && cart[p[0]]) cambiar(p[0], cantidad);
-
 }
-
-
 
 function textoPedido(nombre) {
-
   let total = 0;
-
   let txt = nombre ? `🛒 *SMART GSM*\n\nHola ${nombre}, quiero realizar el siguiente pedido:\n\n` : "🧾 RESUMEN\n\n";
-
   for (const [nombreProducto, p] of Object.entries(cart)) {
-
     const unitario = precioUnitarioBs(p.precio);
-
     const subtotal = unitario * p.cantidad;
-
     txt += `${nombreProducto} x${p.cantidad} — Bs ${formatoBs(unitario)} c/u = Bs ${formatoBs(subtotal)}\n`;
-
     total += subtotal;
-
   }
-
   return txt + `\nTotal: Bs ${formatoBs(total)}`;
-
 }
-
-
 
 function tarjetaProducto(p, enOutlet = false) {
-
   if (p[2]) return "";
-
   const indice = productos.indexOf(p);
-
   const caracteristicas = p[5] || [];
-
   const ficha = caracteristicas.length ? `
-
     <details class="caracteristicas">
-
       <summary>Ver características<span class="sr-only"> de ${escaparHTML(p[0])}</span></summary>
-
       <ul>${caracteristicas.map(texto => `<li>${escaparHTML(texto)}</li>`).join("")}</ul>
-
     </details>` : "";
-
   return `<div class="card" data-producto="${indice}"${enOutlet ? ` id="outlet-producto-${indice}"` : ""}>
-
     <img src="${escaparHTML(p[3])}" alt="${escaparHTML(p[0])}" loading="lazy" onerror="imagenNoDisponible(this)">
-
     <div class="sin-imagen" hidden>Imagen no disponible</div>
-
     ${p[4] != null ? `<span class="etiqueta-oferta">Oferta navideña</span>` : ""}
-
     <p class="nombre-producto">${escaparHTML(p[0])}</p>
-
     ${p[4] != null ? `<p class="precio-anterior"><span>Antes </span><s>Bs ${formatoBs(precioUnitarioBs(p[4]))}</s></p>` : ""}
-
     <p class="price">Bs ${formatoBs(precioUnitarioBs(p[1]))}</p>
-
     ${enOutlet ? `<p class="ahorro-outlet">Ahorras Bs ${formatoBs(precioUnitarioBs(p[4]) - precioUnitarioBs(p[1]))}</p>` : ""}
-
     ${ficha}
-
     <div class="acciones-producto">
-
       <button class="btn" type="button" onclick="addProducto(${indice})">Agregar</button>
-
       <button class="btn buy" type="button" onclick="comprarProducto(${indice})">💬 Comprar por WhatsApp</button>
-
     </div>
-
   </div>`;
-
 }
 
-
-
 // Orden de prioridad para las ofertas destacadas y sus categorías.
-
 const destacadosOutlet = [
   "TECNO 2 IN 1 MICRO USB TIPO C",
   "MAIMO WATCH R",
   "DIVOOM VOOMBOX TREK"
 ];
 
-
+function inicializarCarruselesOutlet() {
+  for (const pista of document.querySelectorAll("#productosOutlet .carrusel-outlet")) {
+    const categoria = pista.closest(".categoria-outlet");
+    const anterior = categoria.querySelector("[data-anterior]");
+    const siguiente = categoria.querySelector("[data-siguiente]");
+    const vista = categoria.querySelector("[data-vista]");
+    const actualizar = () => {
+      anterior.disabled = pista.scrollLeft <= 1;
+      siguiente.disabled = pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 1;
+    };
+    const desplazar = direccion => {
+      const [primera, segunda] = pista.children;
+      const paso = segunda.offsetLeft - primera.offsetLeft;
+      pista.scrollBy({left: direccion * paso, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+    };
+    anterior.addEventListener("click", () => desplazar(-1));
+    siguiente.addEventListener("click", () => desplazar(1));
+    pista.addEventListener("scroll", actualizar, {passive:true});
+    new ResizeObserver(actualizar).observe(pista);
+    vista.addEventListener("click", () => {
+      const carrusel = pista.classList.toggle("carrusel-outlet");
+      vista.setAttribute("aria-expanded", String(!carrusel));
+      vista.textContent = carrusel ? `Ver todos (${pista.children.length})` : "Volver al carrusel";
+      anterior.hidden = siguiente.hidden = !carrusel;
+      pista.tabIndex = carrusel ? 0 : -1;
+      actualizar();
+    });
+  }
+}
 
 function mostrarOutlet() {
-
   const ofertas = productos.filter(p => !p[2] && p[4] != null && precioUnitarioBs(p[4]) > precioUnitarioBs(p[1]));
-
   if (!ofertas.length) return;
 
-
-
   const comparar = (a, b) => a.localeCompare(b, "es", {numeric:true, sensitivity:"base"});
-
   const prioridad = new Map(destacadosOutlet.map((nombre, indice) => [nombre, indice]));
-
   const orden = p => prioridad.get(p[0]) ?? Infinity;
-
   const porPrecio = (a, b) => precioUnitarioBs(a[1]) - precioUnitarioBs(b[1]) || comparar(a[0], b[0]);
-
   ofertas.sort((a, b) => (orden(a) - orden(b)) || porPrecio(a, b));
 
-
-
   const grupos = new Map();
-
   for (const p of ofertas) {
-
     if (!grupos.has(p[7])) grupos.set(p[7], []);
-
     grupos.get(p[7]).push(p);
-
   }
-
   const categorias = [...grupos.keys()].sort((a, b) => comparar(etiquetasCategorias[a], etiquetasCategorias[b]));
-
   document.getElementById("categoriasOutlet").innerHTML = categorias.map(c =>
-
     `<a href="#outlet-categoria-${c}">${escaparHTML(etiquetasCategorias[c])}</a>`
-
   ).join("");
-
-  document.getElementById("productosOutlet").innerHTML = categorias.map(c =>
-
-    `<section class="categoria-outlet" id="outlet-categoria-${c}" aria-labelledby="outlet-titulo-${c}">
-
-      <h3 id="outlet-titulo-${c}">${escaparHTML(etiquetasCategorias[c])}</h3>
-
-      <div class="productos-marca">${grupos.get(c).map(p => tarjetaProducto(p, true)).join("")}</div>
-
-    </section>`
-
-  ).join("");
-
-
+  document.getElementById("productosOutlet").innerHTML = categorias.map(c => {
+    const modelos = grupos.get(c);
+    const esCarrusel = modelos.length >= 4;
+    const nombre = escaparHTML(etiquetasCategorias[c]);
+    const pistaId = `outlet-pista-${c}`;
+    return `<section class="categoria-outlet" id="outlet-categoria-${c}" aria-labelledby="outlet-titulo-${c}">
+      <div class="cabecera-categoria-outlet">
+        <h3 id="outlet-titulo-${c}">${nombre}</h3>
+        ${esCarrusel ? `<div class="controles-outlet">
+          <button type="button" data-vista aria-controls="${pistaId}" aria-expanded="false">Ver todos (${modelos.length})</button>
+          <button type="button" data-anterior aria-label="Anterior en ${nombre}" aria-controls="${pistaId}">←</button>
+          <button type="button" data-siguiente aria-label="Siguiente en ${nombre}" aria-controls="${pistaId}">→</button>
+        </div>` : ""}
+      </div>
+      <div class="productos-marca${esCarrusel ? " carrusel-outlet" : ""}" id="${pistaId}"${esCarrusel ? ` tabindex="0" role="group" aria-labelledby="outlet-titulo-${c}"` : ""}>
+        ${modelos.map(p => tarjetaProducto(p, true)).join("")}
+      </div>
+    </section>`;
+  }).join("");
+  inicializarCarruselesOutlet();
 
   const minimo = Math.min(...ofertas.map(p => precioUnitarioBs(p[1])));
-
   document.getElementById("resumenOutlet").textContent =
-
     `${ofertas.length} ${ofertas.length === 1 ? "oferta" : "ofertas"} desde Bs ${formatoBs(minimo)}`;
-
   document.getElementById("destacadosOutlet").innerHTML = ofertas.slice(0, 3).map(p =>
-
     `<li><a href="#outlet-producto-${productos.indexOf(p)}"><span>${escaparHTML(p[0])}</span><strong>Bs ${formatoBs(precioUnitarioBs(p[1]))}</strong></a></li>`
-
   ).join("");
-
   document.getElementById("outlet-navideno").hidden = false;
-
   document.getElementById("portadaOutlet").hidden = false;
-
 }
-
-
 
 function mostrar(lista) {
-
   const contenedor = document.getElementById("productos");
-
   if (!lista.length) {
-
     contenedor.innerHTML = '<p class="sin-resultados">No hay productos disponibles con estos filtros.</p>';
-
     return;
-
   }
-
   const grupos = new Map();
-
   lista.forEach(producto => {
-
     const marca = producto[6];
-
     if (!grupos.has(marca)) grupos.set(marca, []);
-
     grupos.get(marca).push(producto);
-
   });
-
   const comparar = (a, b) => a.localeCompare(b, "es", {numeric:true, sensitivity:"base"});
-
   contenedor.innerHTML = [...grupos.keys()].sort(comparar).map(marca => {
-
     const modelos = grupos.get(marca).slice().sort((a,b) => comparar(a[0], b[0]));
-
     const tituloId = `marca-${normalizar(marca)}`;
-
     return `<section class="grupo-marca" aria-labelledby="${tituloId}">
-
       <div class="encabezado-marca">
-
         <h2 id="${tituloId}">${escaparHTML(marca)}</h2>
-
         <span>${modelos.length} ${modelos.length === 1 ? "producto" : "productos"}</span>
-
       </div>
-
       <div class="productos-marca">${modelos.map(p => tarjetaProducto(p)).join("")}</div>
-
     </section>`;
-
   }).join("");
-
 }
-
-
 
 function renderVendedores(){
-
 let html="<strong>📲 Elegir vendedor:</strong>";
 
-
-
 vendedores.forEach(v=>{
-
 html += `
-
 <button class="btn2 whatsapp" onclick="enviar('${v.numero}','${v.nombre}')">
-
 📲 ${v.nombre}
-
 </button>
-
 `;
-
 });
 
-
-
 document.getElementById("whatsappVendedores").innerHTML = html;
-
 }
-
-
 
 function enviar(numero, nombre) {
-
   if (!Object.keys(cart).length) return;
-
   window.open(`https://wa.me/${numero}?text=${encodeURIComponent(textoPedido(nombre))}`, "_blank", "noopener");
-
 }
-
-
 
 function add(n,p){
-
 if(!cart[n]) cart[n]={precio:p,cantidad:1};
-
 else cart[n].cantidad++;
-
 render();
-
 }
-
-
 
 function comprar(n,p){
 
-
-
 if(!cart[n]) cart[n]={precio:p,cantidad:1};
-
 else cart[n].cantidad++;
 
-
-
 render();
-
-
 
 document.getElementById("panel").classList.add("activo");
-
 document.getElementById("overlay").classList.add("activo");
 
-
-
 }
-
-
 
 function render() {
-
   let html = "", total = 0, cantidad = 0;
-
   for (const [nombre, p] of Object.entries(cart)) {
-
     const indice = productos.findIndex(producto => producto[0] === nombre);
-
     const subtotal = precioUnitarioBs(p.precio) * p.cantidad;
-
     total += subtotal;
-
     cantidad += p.cantidad;
-
     html += `<div class="item"><div>${escaparHTML(nombre)}<small>Bs ${formatoBs(precioUnitarioBs(p.precio))} c/u</small></div>
-
       <div class="controls"><button type="button" aria-label="Quitar una unidad" onclick="cambiarProducto(${indice},-1)">−</button>
-
       ${p.cantidad}<button type="button" aria-label="Añadir una unidad" onclick="cambiarProducto(${indice},1)">+</button></div>
-
       <div>Bs ${formatoBs(subtotal)}</div></div>`;
-
   }
-
   document.getElementById("lista").innerHTML = html;
-
   document.getElementById("total").innerText = formatoBs(total);
-
   document.getElementById("contador").innerText = cantidad;
-
 }
-
-
 
 function cambiar(n,v){
-
 cart[n].cantidad+=v;
-
 if(cart[n].cantidad<=0) delete cart[n];
-
 render();
-
 }
-
-
 
 function vaciar(){cart={};render();}
 
-
-
 function togglePanel(){
-
 document.getElementById("panel").classList.toggle("activo");
-
 document.getElementById("overlay").classList.toggle("activo");
-
 }
-
-
 
 function cerrarPanel(){
-
 document.getElementById("panel").classList.remove("activo");
-
 document.getElementById("overlay").classList.remove("activo");
-
 }
-
-
 
 function verPedido() {
-
   alert(textoPedido());
-
 }
-
-
 
 function detectarCategoria(nombre) {
-
   return buscarProducto(nombre)?.[7] || "accesorios";
-
 }
-
-
 
 let busquedaRapidaActiva = false;
 
-
-
 const categoriasIdeasRegalo = {
-
   parlantes: ["parlantes"],
-
   relojes: ["relojes"],
-
   audifonos: ["audifonos"],
-
   hogar: ["hogar", "asistentes", "cocina", "aspiradoras"]
-
 };
-
 const botonesIdeasRegalo = document.querySelectorAll(".idea-regalo");
-
 let ideaRegaloActiva = "";
 
-
-
 function seleccionarIdeaRegalo(idea) {
-
   ideaRegaloActiva = idea;
-
   botonesIdeasRegalo.forEach(boton => {
-
     boton.setAttribute("aria-pressed", String(boton.dataset.idea === idea));
-
   });
-
 }
-
-
 
 botonesIdeasRegalo.forEach(boton => {
-
   boton.addEventListener("click", () => {
-
     const idea = boton.dataset.idea;
-
     seleccionarIdeaRegalo(idea === ideaRegaloActiva ? "" : idea);
-
     document.getElementById("buscador").value = "";
-
     document.getElementById("filtroMarca").value = "";
-
     document.getElementById("filtroCategoria").value = "";
-
     aplicarFiltros();
-
   });
-
 });
 
-
-
 function aplicarFiltros(origen = "filtro") {
-
   const buscador = document.getElementById("buscador");
-
   const filtroMarca = document.getElementById("filtroMarca");
-
   const filtroCategoria = document.getElementById("filtroCategoria");
-
   const texto = normalizar(buscador.value.trim());
-
   
-
   const marca = filtroMarca.value;
-
   const categoria = filtroCategoria.value;
-
   const filtrado = productos.filter(p =>
-
     (!texto || normalizar(p[0] + " " + p[5].join(" ")).includes(texto)) &&
-
     (!marca || p[6].toLowerCase() === marca) &&
-
     (!categoria || p[7] === categoria) &&
-
     (!ideaRegaloActiva || categoriasIdeasRegalo[ideaRegaloActiva].includes(p[7]))
-
   );
-
   document.getElementById("tituloCatalogo").innerText = texto || marca || categoria || ideaRegaloActiva
-
     ? `Productos encontrados (${filtrado.length})` : `Catálogo por marcas (${productos.length} productos)`;
-
   mostrar(filtrado);
-
   document.body.classList.toggle("modo-busqueda", Boolean(texto));
-
   if (texto && !busquedaRapidaActiva) {
-
     busquedaRapidaActiva = true;
-
     setTimeout(() => document.getElementById("tituloCatalogo").scrollIntoView({behavior:"smooth",block:"start"}), 100);
-
   }
-
   if (!texto) busquedaRapidaActiva = false;
-
 }
 
-
-
 document
-
   .getElementById("buscador")
-
   .addEventListener("input", () => {
-
     aplicarFiltros("buscador");
-
   });
 
-
-
 document
-
   .getElementById("filtroMarca")
-
   .addEventListener("change", () => {
-
     aplicarFiltros("filtro");
-
   });
 
-
-
 document
-
   .getElementById("filtroCategoria")
-
   .addEventListener("change", () => {
-
     seleccionarIdeaRegalo("");
-
     aplicarFiltros("filtro");
-
   });
-
 document
-
   .getElementById("limpiarFiltros")
-
   .addEventListener("click", () => {
 
-
-
     document.getElementById("buscador").value = "";
-
     document.getElementById("filtroMarca").value = "";
-
     document.getElementById("filtroCategoria").value = "";
 
-
-
     seleccionarIdeaRegalo("");
-
     document.body.classList.remove("modo-busqueda");
-
     busquedaRapidaActiva = false;
-
-
 
     aplicarFiltros("filtro");
 
-
-
     window.scrollTo({
-
       top: 0,
-
       behavior: "smooth"
-
     });
-
   });
 
-
-
 function filtrar(marca){
-
   document.getElementById("filtroMarca").value=marca || "";
-
   aplicarFiltros();
-
 }
-
-
-
 
 
 inicializarFiltros();
-
 mostrarOutlet();
-
 aplicarFiltros();
-
 render();
-
 renderVendedores();
-
 </script>
 
-
-
 <!-- ===== FOOTER INFORMACIÓN ===== -->
-
 <footer class="footer-info">
-
   
-
   <div class="footer-grid">
 
-
-
     <div>
-
       <h3>📍 Dirección</h3>
-
       <p>
-
         Zona Central, Av. Ayacucho # 487 entre Jordán y Calama<br>
-
         Cochabamba - Bolivia
-
       </p>
 
-
-
       <a 
-
       href="https://maps.app.goo.gl/wDrHsn8EZXzi6JwZA?q=Av.+Ayacucho+487+Cochabamba"
-
       target="_blank"
-
       class="footer-link">
-
       Ver ubicación en Google Maps
-
       </a>
-
     </div>
 
-
-
     <div>
-
       <h3>☎ Teléfonos</h3>
 
-
-
       <a href="tel:+59144507191" class="footer-link">
-
       Oficina: 4507191
-
       </a>
-
-
 
       <a href="https://wa.me/59170341190" target="_blank" class="footer-link">
-
       WhatsApp Ventas: 70341190
-
       </a>
-
-
 
       <a href="https://wa.me/59165377777" target="_blank" class="footer-link">
-
       Soporte: 65377777
-
       </a>
-
     </div>
-
-
 
     <div>
-
       <h3>🌐 Redes</h3>
 
-
-
       <a href="https://www.facebook.com/smartgsmbolivia/" target="_blank" class="footer-link">
-
       Facebook
-
       </a>
-
-
 
       <a href="https://www.instagram.com/smart_gsm_bolivia/" target="_blank" class="footer-link">
-
       Instagram
-
       </a>
-
-
 
       <a href="https://www.tiktok.com/@smartgsm_bolivia" target="_blank" class="footer-link">
-
       TikTok
-
       </a>
-
     </div>
 
-
-
   </div>
-
-
 
   <div class="footer-copy">
-
     © 2026 Smart GSM - Todos los derechos reservados
-
   </div>
-
-
 
 </footer> 
 
-
-
 </body>
-
 </html>
