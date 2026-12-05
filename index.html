@@ -956,8 +956,8 @@ header { background:linear-gradient(115deg,var(--pino-oscuro),var(--pino-claro) 
 .footer-link:hover { color:#ffe2a0; }
 
 /* Mientras se busca, la portada y las ofertas ceden espacio a los resultados. */
-.modo-busqueda #portadaOutlet,
-.modo-busqueda #outlet-navideno,
+.modo-filtros #portadaOutlet,
+.modo-filtros #outlet-navideno,
 .modo-busqueda .catalogo-intro > :not(#tituloCatalogo) { display:none; }
 .modo-busqueda .catalogo-intro { margin-bottom:20px; }
 </style>
@@ -1105,7 +1105,7 @@ header { background:linear-gradient(115deg,var(--pino-oscuro),var(--pino-claro) 
 
 <script>
 // TIPO DE CAMBIO: modificar únicamente este valor (bolivianos por USD).
-const cambio = 12.10;
+const cambio = 12.05;
 let cart={};
 
 let vendedores = [
@@ -1182,7 +1182,7 @@ document.addEventListener("keydown", event => {
 let productos=[
   [
     "1MORE PISTON FIT E1009",
-    6.0,
+    5.999999999999999,
     false,
     "img/002-1morepistonfite1009.jpeg",
     11.0,
@@ -1230,7 +1230,7 @@ let productos=[
   ],
   [
     "AMAZON ECHO DOT 5TA GENERACIÓN SIN RELOJ",
-    66.0,
+    65.99999999999999,
     false,
     "img/006-amazonechodot5tageneracionsinreloj.png",
     null,
@@ -1262,7 +1262,7 @@ let productos=[
   ],
   [
     "AMAZON ECHO DOT MAX",
-    90.75,
+    90.37344398340248,
     false,
     "img/008-amazonechodotmax.jpeg",
     null,
@@ -1278,7 +1278,7 @@ let productos=[
   ],
   [
     "AMAZON ECHO SHOW 11",
-    250.0,
+    249.99999999999997,
     false,
     "img/010-amazonechoshow11.jpeg",
     null,
@@ -1342,7 +1342,7 @@ let productos=[
   ],
   [
     "AMAZON ECHO STUDIO",
-    255.0,
+    254.99999999999997,
     false,
     "img/014-amazonechostudio.png",
     null,
@@ -1361,7 +1361,7 @@ let productos=[
     18.0,
     false,
     "img/015-amazonsoporteechoshow83ragen.jpeg",
-    28.0,
+    27.999999999999996,
     [
       "Puerto USB-C de 12,5 W: permite cargar celulares, audífonos y otros dispositivos compatibles.",
       "Inclinación ajustable: mueve el Echo Show hacia adelante o atrás para mejorar el ángulo de visión.",
@@ -1374,7 +1374,7 @@ let productos=[
   ],
   [
     "AMAZON VIDEO DOORBELL",
-    63.0,
+    62.99999999999999,
     false,
     "img/016-amazonvideodoorbell.jpeg",
     75.0,
@@ -1390,7 +1390,7 @@ let productos=[
   ],
   [
     "APPLE 20W POWER ADAPTER USB-C",
-    28.0,
+    27.999999999999996,
     false,
     "img/017-apple20wpoweradapterusbc.jpeg",
     null,
@@ -1422,7 +1422,7 @@ let productos=[
   ],
   [
     "APPLE DUAL USB-C PORT 35W COMPACT POWER ADAPTER",
-    29.0,
+    28.999999999999996,
     false,
     "img/019-appledualusbcport35wcompactpoweradapter.png",
     null,
@@ -1438,7 +1438,7 @@ let productos=[
   ],
   [
     "APPLE MAGSAFE CHARGER",
-    28.0,
+    27.999999999999996,
     false,
     "img/021-applemagsafecharger.jpeg",
     null,
@@ -1454,7 +1454,7 @@ let productos=[
   ],
   [
     "APPLE USB-C 60W CHARGE CABLE 1M",
-    19.0,
+    18.999999999999996,
     false,
     "img/022-appleusbc60wchargecable1m.jpeg",
     null,
@@ -1470,7 +1470,7 @@ let productos=[
   ],
   [
     "APPLE USB-C TO HEADPHONE JACK",
-    19.0,
+    18.999999999999996,
     false,
     "img/023-appleusbctoheadphonejack.jpeg",
     null,
@@ -1486,10 +1486,10 @@ let productos=[
   ],
   [
     "BASEUS F01A WIRELESS MOUSE",
-    13.966942148760332,
+    13.999999999999998,
     false,
     "img/024-baseusf01awirelessmouse.jpeg",
-    18.925619834710744,
+    18.999999999999996,
     [
       "Conexión inalámbrica de 2,4 GHz: con alcance de hasta 20 metros.",
       "Sensibilidad ajustable hasta 1600 DPI: tres niveles para adaptar la velocidad del cursor.",
@@ -1567,10 +1567,10 @@ let productos=[
   ],
   [
     "DIVOOM VOOMBOX TREK",
-    24.0,
+    23.999999999999996,
     false,
     "img/029-divoomvoomboxtrek.jpeg",
-    38.0,
+    37.99999999999999,
     [
       "Potencia de 6 W con ajuste DSP: altavoz de 2 pulgadas y radiador pasivo para reforzar los graves.",
       "Resistencia al agua IPX5: preparado para lluvia y salpicaduras.",
@@ -1599,7 +1599,7 @@ let productos=[
   ],
   [
     "IMILAB CAMARA C21",
-    28.0,
+    27.999999999999996,
     false,
     "img/038-imilabcamarac21.jpeg",
     null,
@@ -1755,7 +1755,7 @@ let productos=[
   ],
   [
     "MIBRO STRAP",
-    6.0,
+    5.999999999999999,
     false,
     "img/048-mibrostrap.jpeg",
     7.5,
@@ -1816,7 +1816,7 @@ let productos=[
   ],
   [
     "MIBRO WATCH FIT BLACK",
-    63.0,
+    62.99999999999999,
     false,
     "img/051-mibrowatchfitblack.jpeg",
     null,
@@ -1897,7 +1897,7 @@ let productos=[
   [
     "MIBRO WATCH GT",
     70.0,
-    false,
+    true,
     "img/058-mibrowatchgt.png",
     null,
     [
@@ -1960,7 +1960,7 @@ let productos=[
   ],
   [
     "ONN TV 4K",
-    51.0,
+    60.0,
     false,
     "img/062-onntv4k.png",
     null,
@@ -2008,10 +2008,10 @@ let productos=[
   ],
   [
     "QCY CROSSKY C10",
-    14.0,
+    13.999999999999998,
     false,
     "img/065-qcycrosskyc10.jpeg",
-    24.0,
+    23.999999999999996,
     [
       "Diseño abierto tipo clip en C: se sujeta a la oreja sin introducirse en el canal auditivo.",
       "Construcción ligera: diseñada para ofrecer comodidad durante el uso cotidiano.",
@@ -2024,10 +2024,10 @@ let productos=[
   ],
   [
     "REALME BUDS 2 NEO",
-    7.0,
+    6.999999999999999,
     false,
     "img/066-realmebuds2neo.png",
-    12.0,
+    11.999999999999998,
     [
       "Drivers dinámicos de 11,2 mm: ofrecen graves profundos y sonido de rango completo.",
       "Micrófono HD integrado: diseñado para mantener conversaciones claras.",
@@ -2040,7 +2040,7 @@ let productos=[
   ],
   [
     "REALME BUDS AIR 7 PRO",
-    66.0,
+    65.99999999999999,
     false,
     "img/067-realmebudsair7pro.jpeg",
     null,
@@ -2088,7 +2088,7 @@ let productos=[
   ],
   [
     "REALME BUDS T200",
-    25.0,
+    27.0,
     false,
     "img/071-realmebudst200.png",
     null,
@@ -2104,7 +2104,7 @@ let productos=[
   ],
   [
     "REALME BUDS T200X",
-    23.0,
+    22.999999999999996,
     false,
     "img/073-realmebudst200x.png",
     null,
@@ -2136,7 +2136,7 @@ let productos=[
   ],
   [
     "REALME BUDS T500 PRO",
-    38.0,
+    37.99999999999999,
     false,
     "img/075-realmebudst500pro.jpeg",
     null,
@@ -2168,7 +2168,7 @@ let productos=[
   ],
   [
     "REALME TECH LIFE H1",
-    43.0,
+    42.99999999999999,
     false,
     "img/078-realmetechlifeh1.jpeg",
     null,
@@ -2250,7 +2250,7 @@ let productos=[
   ],
   [
     "SONY WHXB910N",
-    121.0,
+    120.99999999999999,
     false,
     "img/080-sonywhxb910n.jpeg",
     null,
@@ -2285,7 +2285,7 @@ let productos=[
     11.4,
     false,
     "img/082-tecnobuds2.jpeg",
-    28.0,
+    27.999999999999996,
     [
       "AUTONOMÍA (ESTUCHE): 12 HRS.",
       "AUTONOMÍA (AUDIFONOS): 4 HRS.",
@@ -2300,10 +2300,10 @@ let productos=[
   ],
   [
     "TECNO CARGADOR 33W U330",
-    5.639669421487603,
+    5.64,
     false,
     "img/083-tecnocargador33wu330.jpeg",
-    13.000000000000002,
+    13.0,
     [
       "Carga rápida de hasta 33 W: proporciona una potencia elevada para recargar smartphones TECNO y otros dispositivos compatibles, ayudando a reducir el tiempo de espera frente a cargadores convencionales de menor potencia.",
       "Sistema de carga adaptativa inteligente: ajusta automáticamente el voltaje y la corriente de salida según los requerimientos del dispositivo conectado, ofreciendo diferentes niveles de potencia para una recarga eficiente.",
@@ -2315,7 +2315,7 @@ let productos=[
   ],
   [
     "TECNO HIPODS H3",
-    12.0,
+    11.999999999999998,
     false,
     "img/084-tecnohipodsh3.jpeg",
     30.0,
@@ -2333,7 +2333,7 @@ let productos=[
   ],
   [
     "TECNO HOT BEATS J2",
-    3.0198347107438015,
+    3.0199999999999996,
     false,
     "img/085-tecnohotbeatsj2.jpeg",
     10.0,
@@ -2361,7 +2361,7 @@ let productos=[
     12.5,
     false,
     "img/087-tecnosquares2.jpeg",
-    26.000000000000004,
+    26.0,
     [
       "CAPACIDAD DE LA BATERÍA 2200 MAH",
       "ALTAVOZ DE GRAVES POTENTES DE 52 MM",
@@ -2444,7 +2444,7 @@ let productos=[
   [
     "TRONSMART TRIP",
     20.0,
-    false,
+    true,
     "img/092-tronsmarttrip.png",
     null,
     [
@@ -2459,7 +2459,7 @@ let productos=[
   ],
   [
     "VEN DENS S/M VD MIC004",
-    6.0,
+    5.999999999999999,
     false,
     "img/093-vendenssmvdmic004.png",
     null,
@@ -2489,7 +2489,7 @@ let productos=[
   ],
   [
     "VEN DENS S/M VD MIC009",
-    12.0,
+    11.999999999999998,
     false,
     "img/095-vendenssmvdmic009.jpeg",
     null,
@@ -2565,10 +2565,10 @@ let productos=[
   ],
   [
     "WANBO T6 MAX",
-    179.25619834710744,
+    180.0,
     false,
     "img/099-wanbot6max.png",
-    253.96694214876032,
+    254.99999999999997,
     [
       "Resolución Full HD 1080p: imagen detallada y compatibilidad con reproducción de contenido 4K.",
       "Brillo de 650 lúmenes ANSI: cifra indicada para esta versión.",
@@ -2581,10 +2581,10 @@ let productos=[
   ],
   [
     "WANBO TT",
-    179.25619834710744,
+    180.0,
     false,
     "img/100-wanbott.jpeg",
-    253.96694214876032,
+    254.99999999999997,
     [
       "Resolución nativa Full HD de 1920 × 1080: admite contenido 4K y proyecta imágenes de 40 a 120 pulgadas.",
       "Brillo de 650 lúmenes ANSI: para disfrutar películas y contenido multimedia con buena iluminación de imagen.",
@@ -2677,7 +2677,7 @@ let productos=[
   ],
   [
     "XIAOMI 33W NANO POWER ADAPTER (USB-C)",
-    19.0,
+    18.999999999999996,
     false,
     "img/112-xiaomi33wnanopoweradapterusbc.png",
     null,
@@ -2725,7 +2725,7 @@ let productos=[
   ],
   [
     "XIAOMI 3A BRAIDED USB C TO USB C CABLE 1M",
-    12.0,
+    11.999999999999998,
     false,
     "img/115-xiaomi3abraidedusbctousbccable1m.png",
     null,
@@ -2757,7 +2757,7 @@ let productos=[
   ],
   [
     "XIAOMI 5 IN 1 TYPE C HUB",
-    33.0,
+    32.99999999999999,
     false,
     "img/117-xiaomi5in1typechub.png",
     null,
@@ -2855,7 +2855,7 @@ let productos=[
   ],
   [
     "XIAOMI BLUETOOTH SPEAKER MINI",
-    33.0,
+    32.99999999999999,
     false,
     "img/127-xiaomibluetoothspeakermini.jpeg",
     null,
@@ -2984,7 +2984,7 @@ let productos=[
   ],
   [
     "XIAOMI HAIR DRYER H300",
-    33.0,
+    32.99999999999999,
     false,
     "img/146-xiaomihairdryerh300.jpeg",
     null,
@@ -3068,7 +3068,7 @@ let productos=[
   ],
   [
     "XIAOMI KEYBOARD REDMI PAD PRO",
-    48.0,
+    47.99999999999999,
     false,
     "img/154-xiaomikeyboardredmipadpro.jpeg",
     null,
@@ -3085,10 +3085,10 @@ let productos=[
   ],
   [
     "XIAOMI LCD WRITING TABLET 13.5 EDITION COLOR",
-    14.958677685950414,
+    15.0,
     false,
     "img/155-xiaomilcdwritingtablet135editioncolor.png",
-    23.884297520661157,
+    23.999999999999996,
     [
       "Pantalla LCD de 13,5 pulgadas con trazos multicolor: utiliza zonas de distintos tonos para escribir y dibujar.",
       "Escritura sensible a la presión: permite crear trazos más gruesos al presionar con mayor fuerza.",
@@ -3101,7 +3101,7 @@ let productos=[
   ],
   [
     "XIAOMI MAGNETIC READING LIGHT BAR",
-    23.0,
+    22.999999999999996,
     false,
     "img/160-xiaomimagneticreadinglightbar.jpeg",
     null,
@@ -3166,7 +3166,7 @@ let productos=[
   ],
   [
     "XIAOMI MESH SYSTEM AX3000 (2-PACK)",
-    81.0,
+    80.99999999999999,
     false,
     "img/167-xiaomimeshsystemax30002pack.png",
     null,
@@ -3199,10 +3199,10 @@ let productos=[
   ],
   [
     "XIAOMI MI CASUAL DAYPACK",
-    17.0,
+    9.0,
     false,
     "img/171-xiaomimicasualdaypack.png",
-    null,
+    15.0,
     [
       "Capacidad de 10 litros: compartimento principal con espacio para una tablet de 10 pulgadas.",
       "Peso ligero de 170 g: fácil de transportar en actividades diarias.",
@@ -3233,7 +3233,7 @@ let productos=[
   ],
   [
     "XIAOMI MI CORDLESS SCREWDRIVER",
-    38.0,
+    37.99999999999999,
     false,
     "img/174-xiaomimicordlessscrewdriver.png",
     null,
@@ -3250,7 +3250,7 @@ let productos=[
   ],
   [
     "XIAOMI MI ELECTRIC SHAVER S500 REPUESTO",
-    12.0,
+    11.999999999999998,
     false,
     "img/175-xiaomimielectricshavers500repuesto.jpeg",
     null,
@@ -3267,7 +3267,7 @@ let productos=[
   ],
   [
     "XIAOMI MI POLARIZED SUNGLASSES MSG05GL",
-    23.0,
+    22.999999999999996,
     false,
     "img/178-xiaomimipolarizedsunglassesmsg05gl.jpeg",
     null,
@@ -3284,7 +3284,7 @@ let productos=[
   ],
   [
     "XIAOMI MI PORTABLE PHOTO PRINTER",
-    50.5,
+    50.49999999999999,
     false,
     "img/179-xiaomimiportablephotoprinter.jpeg",
     null,
@@ -3417,7 +3417,7 @@ let productos=[
   ],
   [
     "XIAOMI MI WIFI RANGE EXTENDER AC1200",
-    28.0,
+    27.999999999999996,
     false,
     "img/193-xiaomimiwifirangeextenderac1200.png",
     null,
@@ -3433,10 +3433,10 @@ let productos=[
   ],
   [
     "XIAOMI MI WIRELESS MOUSE 3",
-    10.991735537190083,
+    11.0,
     false,
     "img/194-xiaomimiwirelessmouse3.jpeg",
-    17.43801652892562,
+    17.5,
     [
       "Conectividad inalámbrica Dual Mode: conexión mediante Bluetooth y receptor USB de 2,4 GHz, compatible con hasta tres dispositivos emparejados.",
       "Sensor óptico PixArt de 1200 DPI: proporciona movimientos precisos, rápidos y estables para actividades de oficina, estudio y navegación.",
@@ -3449,7 +3449,7 @@ let productos=[
   ],
   [
     "XIAOMI MI WIRELESS OUTDOOR SEGURITY CAMERA 1080P",
-    43.0,
+    42.99999999999999,
     false,
     "img/195-xiaomimiwirelessoutdoorseguritycamera1080p.png",
     null,
@@ -3466,7 +3466,7 @@ let productos=[
   ],
   [
     "XIAOMI MI WIRELESS OUTDOOR SEGURITY CAMERA 1080P SET",
-    63.0,
+    62.99999999999999,
     false,
     "img/196-xiaomimiwirelessoutdoorseguritycamera1080pset.png",
     null,
@@ -3483,7 +3483,7 @@ let productos=[
   ],
   [
     "XIAOMI MULTIFUNCION CAMPING LANTERN",
-    48.0,
+    47.99999999999999,
     false,
     "img/197-xiaomimultifuncioncampinglantern.jpeg",
     null,
@@ -3585,7 +3585,7 @@ let productos=[
   ],
   [
     "XIAOMI PORTABLE ELECTRIC AIR COMPRESSOR 2",
-    42.0,
+    45.0,
     false,
     "img/213-xiaomiportableelectricaircompressor2.jpeg",
     null,
@@ -3653,7 +3653,7 @@ let productos=[
   ],
   [
     "XIAOMI REDMI BUDS 8 LITE",
-    28.0,
+    28.999999999999996,
     false,
     "img/220-xiaomiredmibuds8lite.jpeg",
     null,
@@ -3670,7 +3670,7 @@ let productos=[
   ],
   [
     "XIAOMI REDMI BUDS 8 PRO",
-    60.0,
+    62.99999999999999,
     false,
     "img/221-xiaomiredmibuds8pro.png",
     null,
@@ -3704,7 +3704,7 @@ let productos=[
   ],
   [
     "XIAOMI REDMI SMART PEN",
-    51.0,
+    50.99999999999999,
     false,
     "img/223-xiaomiredmismartpen.jpeg",
     null,
@@ -3804,7 +3804,7 @@ let productos=[
   ],
   [
     "XIAOMI ROBOT VACUUM H50 PRO",
-    433.0,
+    432.99999999999994,
     false,
     "img/234-xiaomirobotvacuumh50pro.png",
     null,
@@ -3837,7 +3837,7 @@ let productos=[
   [
     "XIAOMI ROUTER AX1500",
     39.0,
-    false,
+    true,
     "img/236-xiaomirouterax1500.jpeg",
     null,
     [
@@ -3886,7 +3886,7 @@ let productos=[
   ],
   [
     "XIAOMI SMART BAND 11 ACTIVE",
-    33.0,
+    32.99999999999999,
     false,
     "img/243-xiaomismartband11active.png",
     null,
@@ -3903,7 +3903,7 @@ let productos=[
   ],
   [
     "XIAOMI SMART BAND 9 ACTIVE",
-    26.5,
+    26.499999999999996,
     false,
     "img/244-xiaomismartband9active.png",
     null,
@@ -3936,7 +3936,7 @@ let productos=[
   ],
   [
     "XIAOMI SMART CAMERA C302",
-    33.0,
+    32.99999999999999,
     false,
     "img/251-xiaomismartcamerac302.jpeg",
     null,
@@ -3970,7 +3970,7 @@ let productos=[
   ],
   [
     "XIAOMI SMART CAMERA C500",
-    43.0,
+    42.99999999999999,
     false,
     "img/253-xiaomismartcamerac500.jpeg",
     null,
@@ -4004,7 +4004,7 @@ let productos=[
   ],
   [
     "XIAOMI SMART CAMERA C701",
-    56.0,
+    55.99999999999999,
     false,
     "img/257-xiaomismartcamerac701.jpeg",
     null,
@@ -4021,7 +4021,7 @@ let productos=[
   ],
   [
     "XIAOMI SMART ELECTRIC KETTLE 2 PRO",
-    46.0,
+    45.99999999999999,
     false,
     "img/258-xiaomismartelectrickettle2pro.png",
     null,
@@ -4053,7 +4053,7 @@ let productos=[
   ],
   [
     "XIAOMI SMART LASER MEASURE",
-    43.0,
+    42.99999999999999,
     false,
     "img/260-xiaomismartlasermeasure.png",
     null,
@@ -4103,7 +4103,7 @@ let productos=[
   ],
   [
     "XIAOMI SMART SCALE S200",
-    21.0,
+    22.0,
     false,
     "img/264-xiaomismartscales200.png",
     null,
@@ -4255,7 +4255,7 @@ let productos=[
   ],
   [
     "XIAOMI TV STICK 4K 2ND GEN",
-    55.0,
+    59.0,
     false,
     "img/277-xiaomitvstick4k2ndgen.png",
     null,
@@ -4421,7 +4421,7 @@ let productos=[
   ],
   [
     "XIAOMI WIFI RANGE EXTENDER N300",
-    16.5,
+    16.499999999999996,
     false,
     "img/289-xiaomiwifirangeextendern300.jpeg",
     null,
@@ -4436,10 +4436,10 @@ let productos=[
   ],
   [
     "XIAOMI WIRELESS MOUSE LITE",
-    6.9421487603305785,
+    6.999999999999999,
     false,
     "img/290-xiaomiwirelessmouselite.jpeg",
-    12.479338842975206,
+    12.5,
     [
       "Conexión inalámbrica de 2,4 GHz: transmisión estable mediante receptor USB Nano, sin cables que interfieran con el espacio de trabajo.",
       "Sensor óptico de precisión de 1000 DPI: seguimiento preciso del cursor, ideal para tareas de oficina, estudios y navegación.",
@@ -4452,10 +4452,10 @@ let productos=[
   ],
   [
     "XIAOMI WIRELESS MOUSE LITE 2",
-    7.933884297520661,
+    8.0,
     false,
     "img/291-xiaomiwirelessmouselite2.jpeg",
-    14.462809917355372,
+    14.499999999999998,
     [
       "Conexión inalámbrica de 2,4 GHz: transmisión estable mediante receptor USB Nano, que ofrece libertad de movimiento sin cables.",
       "Sensor óptico de precisión de 1000 DPI: permite un seguimiento preciso y fluido del cursor para trabajar, estudiar y navegar.",
@@ -4468,7 +4468,7 @@ let productos=[
   ],
   [
     "AMAZON ECHO DOT KIDS 5TA GENERACIÓN DRAGÓN",
-    62,
+    62.0,
     false,
     "img/296-amazonechodotkids5tageneraciondragon.png",
     null,
@@ -4484,7 +4484,7 @@ let productos=[
   ],
   [
     "AMAZON ECHO DOT KIDS 5TA GENERACIÓN RAINBOW",
-    62,
+    62.0,
     false,
     "img/297-amazonechodotkids5tageneracionrainbow.png",
     null,
@@ -4500,7 +4500,7 @@ let productos=[
   ],
   [
     "AMAZON ECHO DOT KIDS 5TA GENERACIÓN STARDUST",
-    62,
+    62.0,
     false,
     "img/298-amazonechodotkids5tageneracionstardust.jpeg",
     null,
@@ -4516,7 +4516,7 @@ let productos=[
   ],
   [
     "REALME BUDS AIR 8 PRO",
-    76,
+    75.99999999999999,
     false,
     "img/299-realmebudsair8pro.jpeg",
     null,
@@ -4532,7 +4532,7 @@ let productos=[
   ],
   [
     "Xiaomi 33W Charging Combo (Type-A)",
-    20,
+    20.0,
     false,
     "img/300-xiaomi33wchargingcombotypea.png",
     null,
@@ -4549,8 +4549,8 @@ let productos=[
   ],
   [
     "Xiaomi Body Composition Scale S400",
-    30,
-    false,
+    30.0,
+    true,
     "img/301-xiaomibodycompositionscales400.png",
     null,
     [
@@ -4566,7 +4566,7 @@ let productos=[
   ],
   [
     "Xiaomi Compact Hair Dryer H101",
-    25,
+    25.0,
     false,
     "img/302-xiaomicompacthairdryerh101.jpeg",
     null,
@@ -4583,7 +4583,7 @@ let productos=[
   ],
   [
     "Xiaomi Cordless Hair Straightener Brush",
-    52,
+    52.0,
     false,
     "img/303-xiaomicordlesshairstraightenerbrush.png",
     null,
@@ -4600,7 +4600,7 @@ let productos=[
   ],
   [
     "XIAOMI GROOMING KIT PRO",
-    40,
+    40.0,
     false,
     "img/304-xiaomigroomingkitpro.jpeg",
     null,
@@ -4617,7 +4617,7 @@ let productos=[
   ],
   [
     "XIAOMI MESH SYSTEM AX3000 (3-PACK)",
-    125,
+    124.99999999999999,
     false,
     "img/305-xiaomimeshsystemax30003pack.jpeg",
     null,
@@ -4633,7 +4633,7 @@ let productos=[
   ],
   [
     "Xiaomi Outdoor Camera CW300",
-    53,
+    52.99999999999999,
     false,
     "img/306-xiaomioutdoorcameracw300.jpeg",
     null,
@@ -4650,7 +4650,7 @@ let productos=[
   ],
   [
     "Xiaomi Outdoor Camera CW400",
-    60,
+    60.0,
     false,
     "img/307-xiaomioutdoorcameracw400.png",
     null,
@@ -4667,7 +4667,7 @@ let productos=[
   ],
   [
     "Xiaomi Portable Blender",
-    31,
+    31.0,
     false,
     "img/308-xiaomiportableblender.png",
     null,
@@ -4684,7 +4684,7 @@ let productos=[
   ],
   [
     "XIAOMI PORTABLE ELECTRIC AIR COMPRESSOR 2 PRO",
-    56,
+    55.99999999999999,
     false,
     "img/309-xiaomiportableelectricaircompressor2pro.png",
     null,
@@ -4696,7 +4696,7 @@ let productos=[
   ],
   [
     "Xiaomi Semi-automatic Espresso Machine",
-    102,
+    101.99999999999999,
     false,
     "img/310-xiaomisemiautomaticespressomachine.png",
     null,
@@ -4713,7 +4713,7 @@ let productos=[
   ],
   [
     "Xiaomi Mijia Compact Portable Electric Air Compressor",
-    38,
+    37.99999999999999,
     false,
     "img/311-xiaomimijiacompactportableelectricaircompressor.png",
     null,
@@ -4730,7 +4730,7 @@ let productos=[
   ],
   [
     "Xiaomi Sound Play",
-    47,
+    47.0,
     false,
     "img/312-xiaomisoundplay.png",
     null,
@@ -4747,7 +4747,7 @@ let productos=[
   ],
   [
     "Xiaomi 120W HyperCharge Combo (Type-A)",
-    30,
+    30.0,
     false,
     "img/313-xiaomi120whyperchargecombotypea.png",
     null,
@@ -4764,7 +4764,7 @@ let productos=[
   ],
   [
     "Xiaomi 67W HyperCharge Combo (Type-A)",
-    24,
+    23.999999999999996,
     false,
     "img/314-xiaomi67whyperchargecombotypea.jpeg",
     null,
@@ -4781,7 +4781,7 @@ let productos=[
   ],
   [
     "Xiaomi Soundbar Pro 2.1 ch",
-    200,
+    200.0,
     false,
     "img/315-xiaomisoundbarpro21ch.jpeg",
     null,
@@ -4798,7 +4798,7 @@ let productos=[
   ],
   [
     "Xiaomi TV Stick HD (2nd Gen)",
-    50,
+    50.0,
     false,
     "img/316-xiaomitvstickhd2ndgen.png",
     null,
@@ -4815,7 +4815,7 @@ let productos=[
   ],
   [
     "Xiaomi Mijia Lint Remover 2",
-    21,
+    21.0,
     false,
     "img/317-xiaomimijialintremover2.png",
     null,
@@ -4832,8 +4832,8 @@ let productos=[
   ],
   [
     "Xiaomi Mijia Tool Kit",
-    63,
-    false,
+    62.99999999999999,
+    true,
     "img/318-xiaomimijiatoolkit.png",
     null,
     [
@@ -4849,7 +4849,7 @@ let productos=[
   ],
   [
     "Xiaomi Mijia Rotary Tool Kit Overview",
-    42,
+    42.0,
     false,
     "img/319-xiaomimijiarotarytoolkitoverview.jpeg",
     null,
@@ -4866,7 +4866,7 @@ let productos=[
   ],
   [
     "Xiaomi Mijia Electric Wine Opener",
-    26,
+    26.0,
     false,
     "img/320-xiaomimijiaelectricwineopener.png",
     null,
@@ -4883,8 +4883,8 @@ let productos=[
   ],
   [
     "Xiaomi Mijia Body Composition Scale S400 Pro",
-    39,
-    false,
+    39.0,
+    true,
     "img/321-xiaomimijiabodycompositionscales400pro.png",
     null,
     [
@@ -4900,7 +4900,7 @@ let productos=[
   ],
   [
     "HOLLYLAND LARK M2 COMBO",
-    119.50413223140497,
+    120.0,
     false,
     "img/Hollyland-Lark-M2.png",
     null,
@@ -4914,6 +4914,38 @@ let productos=[
     ],
     "HOLLYLAND",
     "microfonos"
+  ],
+  [
+    "MIBRO WATCH FIT SILVER",
+    67.0,
+    false,
+    "img/mibrowatchfitsilver.png",
+    null,
+    [
+      "Pantalla AMOLED de 1,75 pulgadas: resolución de 390 × 450 píxeles, frecuencia de 60 Hz y función Always-On Display para una visualización nítida y fluida.",
+      "GPS integrado con cinco sistemas satelitales: permite registrar rutas deportivas, con altímetro y barómetro para monitorear elevación y presión atmosférica.",
+      "Más de 150 modos deportivos: incluye un modo profesional de pádel con análisis de golpes y rendimiento mediante sensores de movimiento.",
+      "Llamadas Bluetooth y asistente de inteligencia artificial: permite gestionar llamadas desde la muñeca, utilizar comandos de voz y generar esferas personalizadas con IA.",
+      "Hasta 8 días de batería y resistencia al agua 5 ATM: incorpora monitoreo de frecuencia cardíaca, oxígeno en sangre, sueño y estrés, con diseño ligero de 27,9 gramos sin correa."
+    ],
+    "MIBRO",
+    "relojes"
+  ],
+  [
+    "MIBRO WATCH GS ACTIVE 2",
+    62.99999999999999,
+    false,
+    "img/mibrowatchgsactive2.png",
+    null,
+    [
+      "Pantalla AMOLED de 1,32 pulgadas: resolución de 466 × 466 píxeles y brillo de hasta 1200 nits, ideal para visualizar información incluso bajo luz solar intensa.",
+      "GPS integrado de doble frecuencia L1 + L5: compatible con cinco sistemas satelitales para registrar rutas, distancias y actividades al aire libre con mayor precisión.",
+      "Más de 150 modos deportivos y entrenador de running: incluye planes de entrenamiento desde 5 km hasta maratón, análisis de cadencia, zancada, VO₂ máx. y rendimiento deportivo.",
+      "Llamadas Bluetooth 5.3 y monitoreo de salud: permite atender llamadas desde la muñeca y registrar frecuencia cardíaca, oxígeno en sangre (SpO₂), sueño y estrés.",
+      "Hasta 20 días de batería y resistencia al agua 5 ATM: autonomía de hasta 15 horas con GPS activo y diseño deportivo ligero de 39,9 gramos con correa tejida."
+    ],
+    "MIBRO",
+    "relojes"
   ]
 ];
 const aliasProductos={
@@ -5020,9 +5052,10 @@ function comprarProducto(indice) {
 }
 
 function inicializarFiltros() {
-  const marcas = [...new Set(productos.map(p => p[6]))].sort((a,b) => a.localeCompare(b, "es"));
+  const disponibles = productos.filter(p => !p[2]);
+  const marcas = [...new Set(disponibles.map(p => p[6]))].sort((a,b) => a.localeCompare(b, "es"));
   document.getElementById("filtroMarca").innerHTML = '<option value="">Todas las marcas</option>' + marcas.map(m => `<option value="${escaparHTML(m.toLowerCase())}">${escaparHTML(m)}</option>`).join("");
-  const categorias = [...new Set(productos.map(p => p[7]))].sort((a,b) => etiquetasCategorias[a].localeCompare(etiquetasCategorias[b], "es"));
+  const categorias = [...new Set(disponibles.map(p => p[7]))].sort((a,b) => etiquetasCategorias[a].localeCompare(etiquetasCategorias[b], "es"));
   document.getElementById("filtroCategoria").innerHTML = '<option value="">Todas las categorías</option>' + categorias.map(c => `<option value="${c}">${etiquetasCategorias[c]}</option>`).join("");
 }
 
@@ -5258,7 +5291,7 @@ function detectarCategoria(nombre) {
   return buscarProducto(nombre)?.[7] || "accesorios";
 }
 
-let busquedaRapidaActiva = false;
+let filtrosActivos = false;
 
 const categoriasIdeasRegalo = {
   parlantes: ["parlantes"],
@@ -5296,20 +5329,22 @@ function aplicarFiltros(origen = "filtro") {
   const marca = filtroMarca.value;
   const categoria = filtroCategoria.value;
   const filtrado = productos.filter(p =>
+    !p[2] &&
     (!texto || normalizar(p[0] + " " + p[5].join(" ")).includes(texto)) &&
     (!marca || p[6].toLowerCase() === marca) &&
     (!categoria || p[7] === categoria) &&
     (!ideaRegaloActiva || categoriasIdeasRegalo[ideaRegaloActiva].includes(p[7]))
   );
-  document.getElementById("tituloCatalogo").innerText = texto || marca || categoria || ideaRegaloActiva
-    ? `Productos encontrados (${filtrado.length})` : `Catálogo por marcas (${productos.length} productos)`;
+  const hayFiltros = Boolean(texto || marca || categoria || ideaRegaloActiva);
+  document.getElementById("tituloCatalogo").innerText = hayFiltros
+    ? `Productos encontrados (${filtrado.length})` : `Catálogo por marcas (${filtrado.length} productos)`;
   mostrar(filtrado);
   document.body.classList.toggle("modo-busqueda", Boolean(texto));
-  if (texto && !busquedaRapidaActiva) {
-    busquedaRapidaActiva = true;
+  document.body.classList.toggle("modo-filtros", hayFiltros);
+  if (hayFiltros && (!filtrosActivos || origen === "filtro")) {
     document.getElementById("tituloCatalogo").scrollIntoView({behavior:"instant", block:"start"});
   }
-  if (!texto) busquedaRapidaActiva = false;
+  filtrosActivos = hayFiltros;
 }
 
 document
@@ -5339,9 +5374,6 @@ document
     document.getElementById("filtroCategoria").value = "";
 
     seleccionarIdeaRegalo("");
-    document.body.classList.remove("modo-busqueda");
-    busquedaRapidaActiva = false;
-
     aplicarFiltros("filtro");
 
     window.scrollTo({
