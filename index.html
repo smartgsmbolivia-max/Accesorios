@@ -875,26 +875,6 @@ header {
 .portada-outlet h2 { margin: 0; font: 700 clamp(30px, 5vw, 52px)/1.1 Georgia, serif; }
 .portada-outlet p { margin: 8px 0 0; }
 .portada-outlet .acceso-outlet { background: #f8e2ab; color: #531925; }
-.destacados-outlet {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: 10px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.destacados-outlet a {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 5px 14px;
-  padding: 10px 12px;
-  border: 1px solid #d8a2ac;
-  border-radius: 10px;
-  color: inherit;
-  background: #ffffff12;
-}
-.destacados-outlet strong { color: #ffe5a2; white-space: nowrap; }
 .categorias-outlet { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 .categorias-outlet a { padding: 6px 12px; border: 1px solid var(--granate); color: var(--granate-oscuro); border-radius: 999px; }
 .categoria-outlet + .categoria-outlet { margin-top: 24px; }
@@ -1076,7 +1056,6 @@ header { background:linear-gradient(115deg,var(--pino-oscuro),var(--pino-claro) 
     <h2 id="tituloPortadaOutlet">Outlet navideño</h2>
     <p id="resumenOutlet"></p>
     <a class="acceso-outlet" href="#outlet-navideno">Ver todas las ofertas</a>
-    <ul class="destacados-outlet" id="destacadosOutlet" aria-label="Ofertas destacadas"></ul>
   </section>
   <div class="catalogo-intro">
     <div class="adornos-navidad" aria-hidden="true">
@@ -5145,9 +5124,6 @@ function mostrarOutlet() {
   const minimo = Math.min(...ofertas.map(p => precioUnitarioBs(p[1])));
   document.getElementById("resumenOutlet").textContent =
     `${ofertas.length} ${ofertas.length === 1 ? "oferta" : "ofertas"} desde Bs ${formatoBs(minimo)}`;
-  document.getElementById("destacadosOutlet").innerHTML = ofertas.slice(0, 3).map(p =>
-    `<li><a href="#outlet-producto-${productos.indexOf(p)}"><span>${escaparHTML(p[0])}</span><strong>Bs ${formatoBs(precioUnitarioBs(p[1]))}</strong></a></li>`
-  ).join("");
   document.getElementById("outlet-navideno").hidden = false;
   document.getElementById("portadaOutlet").hidden = false;
 }
