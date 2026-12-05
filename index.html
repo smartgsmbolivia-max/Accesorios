@@ -954,6 +954,12 @@ header { background:linear-gradient(115deg,var(--pino-oscuro),var(--pino-claro) 
 .footer-info h3 { color:#f0d59a; }
 .footer-info p, .footer-link { color:#eee5d2; }
 .footer-link:hover { color:#ffe2a0; }
+
+/* Mientras se busca, la portada y las ofertas ceden espacio a los resultados. */
+.modo-busqueda #portadaOutlet,
+.modo-busqueda #outlet-navideno,
+.modo-busqueda .catalogo-intro > :not(#tituloCatalogo) { display:none; }
+.modo-busqueda .catalogo-intro { margin-bottom:20px; }
 </style>
 </head>
   
@@ -5301,7 +5307,7 @@ function aplicarFiltros(origen = "filtro") {
   document.body.classList.toggle("modo-busqueda", Boolean(texto));
   if (texto && !busquedaRapidaActiva) {
     busquedaRapidaActiva = true;
-    setTimeout(() => document.getElementById("tituloCatalogo").scrollIntoView({behavior:"smooth",block:"start"}), 100);
+    document.getElementById("tituloCatalogo").scrollIntoView({behavior:"instant", block:"start"});
   }
   if (!texto) busquedaRapidaActiva = false;
 }
